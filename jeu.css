@@ -267,6 +267,16 @@ body {
   .quiz-screen--decision > .page-nav { padding-block: .2rem max(.2rem, env(safe-area-inset-bottom)); }
 }
 
+.quiz-feedback-actions-sticky .quiz-screen--feedback > .page-nav {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 2;
+}
+
+.quiz-decision.quiz-feedback-actions-sticky {
+  scroll-padding-block-end: max(4.25rem, calc(var(--feedback-actions-height) + .5rem));
+}
+
 .quiz-screen--home {
   block-size: auto;
   min-block-size: 100%;

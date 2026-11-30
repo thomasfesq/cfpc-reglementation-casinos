@@ -414,12 +414,24 @@
     if (moveFocus) focusOn(screen.page);
   }
 
+  function placeFeedbackActions(screen) {
+    const root = document.documentElement;
+    const recap = screen.page.querySelector(".answer-recap");
+    const answerBottom = recap.getBoundingClientRect().bottom + window.scrollY;
+    const actionsHeight = screen.navigation.offsetHeight;
+    const canPin = !viewportIsZoomed() && answerBottom + 8 <= root.clientHeight - actionsHeight;
+    root.classList.toggle("quiz-feedback-actions-sticky", canPin);
+    if (canPin) root.style.setProperty("--feedback-actions-height", actionsHeight + "px");
+    else root.style.removeProperty("--feedback-actions-height");
+  }
+
   function resizeScreen(screen) {
     if (screen.scrolls) {
       if (screen.pages.length === 0) {
         screen.pages = [wholePage(screen.config.blocks)];
         setPage(screen, 0, false);
       }
+      if (screen.config.name === "feedback") placeFeedbackActions(screen);
       return;
     }
 
@@ -492,6 +504,8 @@
     const decisionFlow = Boolean(config.progress || (config.submit && config.questionLabel));
     const scrolls = config.name === "home" || decisionFlow;
     document.documentElement.classList.remove("quiz-compact-fallback");
+    document.documentElement.classList.remove("quiz-feedback-actions-sticky");
+    document.documentElement.style.removeProperty("--feedback-actions-height");
     document.documentElement.classList.toggle("quiz-home", config.name === "home");
     document.documentElement.classList.toggle("quiz-decision", decisionFlow);
     const layout = element("section", "quiz-screen quiz-screen--" + config.name +
@@ -533,7 +547,7 @@
     const controls = element("nav", "page-buttons");
     controls.setAttribute("aria-label", "Pages de cet écran");
     const counter = element("span", "page-counter");
-    const screen = {config, stage, page, controls, counter, scrolls, pages: [], index: 0};
+    const screen = {config, stage, page, navigation, controls, counter, scrolls, pages: [], index: 0};
     const turn = (direction) => setPage(screen, screen.index + direction, true);
     screen.previous = button("", "secondary page-turn", () => turn(-1));
     screen.previous.setAttribute("aria-label", "Page précédente");

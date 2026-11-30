@@ -2,7 +2,7 @@
 
 const scope = self.registration.scope;
 const cachePrefix = "cfpc-quiz:" + scope + ":";
-const cacheName = cachePrefix + "c97924c2cae81650";
+const cacheName = cachePrefix + "c0f0bcdf41ec2726";
 
 // Each install verifies the exact bytes of the whole version before activation.
 const assets = {
@@ -24,15 +24,15 @@ const assets = {
   "experience.css?v=ebf142ebf452": "sha256-6/FC6/RS2hd4vhyTKK9x+vZ3FKaRvhFUpiov9zbz0rE=",
   "experience.js?v=c9d0be609b79": "sha256-ydC+YJt507Fb3WKFZoV1OnlJ1Xwd8GiJycnYPpp5jWU=",
   "histoires.js?v=a52646a95c1b": "sha256-pSZGqVwbkOLxh6Y1UEDBTQtBgJ9xgt3CMoPBQ0qa0cA=",
-  "index.html": "sha256-d5WhPW1s4N2B1ecyoGWEdkE8LSJEd/FRAaLoR5K4MqE=",
+  "index.html": "sha256-e4Ix15DiJo2z8fbgDQH6U3D9w6INRq9afpsCMuaLZmU=",
   "installation.js?v=b9ed36b9fb32": "sha256-ue02ufsyl1jD8thAPuwvr8FxDaUnh3nbhhalA/6K6Y8=",
-  "jeu.css?v=5a93a15d42f5": "sha256-WpOhXUL1vCicxH9k4n0i4Pd60Ib8nAsE8gCGsdrp/jo=",
+  "jeu.css?v=1aaaba0b2c5d": "sha256-Gqq6Cyxd4m9qCalBGlABtmz/o85nKacqnXab4k94feM=",
   "manifest.webmanifest": "sha256-9vdtJ0uShf4J5tHizu8495bxrFer/ryNT9X/tGxmzbk=",
   "missions.js?v=1985e5ce2592": "sha256-GYXlziWS3wtbT0x5n0n1E2wZRwbUB5xbAFYqrcmFG4g=",
   "parcours.css?v=d037b6d45264": "sha256-0De21FJkn2ykhi5KfDM4KLZ3F9/JXGtwrC29ko2HA68=",
   "pictos.js?v=034c9591f1ce": "sha256-A0yVkfHOGXcwqSanKyhA+JycSpKp7RXnQIakjecotVQ=",
   "questions.js?v=2816850df785": "sha256-KBaFDfeFXB0giXlwH5PgaXkeRionW4LzxJ1OYR2X8P4=",
-  "quiz-jeu.js?v=20e3587723ee": "sha256-IONYdyPuNTlb5cG1tYPs6Tv7N5yIvOPiVpFC9RK9ydE=",
+  "quiz-jeu.js?v=2a3e8f6cd6ff": "sha256-Kj6PbNb/peBxV1DG5KValtlwRDoxhzMyy9h9gXWmSUE=",
   "styles.css?v=5b145468afda": "sha256-WxRUaK/aLdbAicJUbmnuehfc5ZKn9EpTbcyZDb37/nI=",
   "terrain.js?v=f3f33cabd76c": "sha256-8/M8q9dsLELyyTLALWyg802LBnbKzHj1vIeiOA71lrM="
 };
