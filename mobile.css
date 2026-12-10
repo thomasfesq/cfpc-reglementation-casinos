@@ -11,7 +11,7 @@
     --app-accent: #ffd493;
     --app-gutter: 1rem;
     --app-radius: 1.15rem;
-    --app-hit-size: 2.75rem;
+    --app-hit-size: max(44px, 2.75rem);
   }
 
   body {
@@ -127,7 +127,7 @@
     max-inline-size: 37ch;
     margin-block-start: .48rem;
     color: var(--app-ink);
-    font-size: .86rem;
+    font-size: max(13px, .86rem);
     line-height: 1.36;
   }
   .quiz-home .quiz-screen--home .overview { margin-block-start: .65rem; color: var(--app-accent); }
@@ -175,7 +175,7 @@
     background: var(--app-raised);
     color: var(--app-ink);
     text-align: start;
-    font-size: .8rem;
+    font-size: max(13px, .8rem);
     line-height: 1.2;
   }
   .quiz-home .quiz-screen--home .app-shortcut .picto { color: var(--app-accent); }
@@ -184,7 +184,7 @@
     grid-column: 1 / -1;
     grid-row: auto;
     order: 2;
-    min-height: 3.25rem;
+    min-block-size: max(56px, 3.25rem);
     border-radius: .78rem;
     border-color: #527060;
     background: #244337;
@@ -245,7 +245,7 @@
     border-radius: .7rem;
     background: transparent;
     color: var(--app-muted);
-    font-size: .68rem;
+    font-size: max(11px, .68rem);
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
