@@ -4,6 +4,9 @@
   const main = document.querySelector("#contenu");
   const storageStatus = document.querySelector("#statut-stockage");
   const confirmation = document.querySelector("#confirmation");
+  const mobileNavigation = document.querySelector("#navigation-mobile");
+  const informationButton = document.querySelector("#infos-application");
+  const information = document.querySelector("#informations-application");
   const storagePath = location.pathname.replace(/(?:index\.html)?$/, "");
   const storageKey = "cfpc-reglementation:v1:" + storagePath;
   const stampPrefix = "cfpc-carnet:v1:" + storagePath + ":";
@@ -108,6 +111,7 @@
     const status = pendingDraftWrites ? "Enregistrement de la réponse…" : restoredFromAnotherWindow
       ? "Progression récupérée depuis l’autre fenêtre"
       : saved ? "Progression enregistrée sur cet appareil" : "Progression conservée pendant cette session";
+    storageStatus.toggleAttribute("data-session-only", !saved);
     if (storageStatus.textContent !== status) storageStatus.textContent = status;
   }
 
@@ -500,7 +504,30 @@
     return track;
   }
 
+  const mobileDestinations = [
+    {label: "Accueil", name: "Accueil", icon: "home", screens: ["home"], open: () => showHome()},
+    {label: "Salle", name: "Explorer la salle", icon: "map", screens: ["map", "area"], open: showMap},
+    ...(notebookAvailable ? [{label: "Carnet", name: "Carnet de service", icon: "book", screens: ["carnet"], open: () => showNotebook()}] : []),
+    {label: "Fiches", name: "Fiches réflexes", icon: "review", screens: ["reflexes", "reflex"], open: showReflexes},
+  ];
+  for (const destination of mobileDestinations) {
+    const control = element("button", "application-tab");
+    control.type = "button";
+    control.setAttribute("aria-label", destination.name);
+    const symbol = element("span", "application-tab-icon");
+    symbol.append(icon(destination.icon));
+    control.append(symbol, element("span", "", destination.label));
+    control.addEventListener("click", destination.open);
+    mobileNavigation.append(control);
+  }
+
   function showScreen(config, withFocus = true) {
+    const activeTab = mobileDestinations.findIndex(({screens}) => screens.includes(config.name));
+    mobileNavigation.hidden = activeTab < 0;
+    for (const [index, control] of Array.from(mobileNavigation.children).entries()) {
+      if (index === activeTab) control.setAttribute("aria-current", "page");
+      else control.removeAttribute("aria-current");
+    }
     const decisionFlow = Boolean(config.progress || (config.submit && config.questionLabel));
     const scrolls = config.name === "home" || decisionFlow;
     document.documentElement.classList.remove("quiz-compact-fallback");
@@ -716,11 +743,11 @@
     const play = attempt
       ? iconButton("Reprendre le service", "primary", "arrow-right", resumeService)
       : iconButton("Commencer le service", "primary", "arrow-right", start);
-    const browse = iconButton("Explorer la salle", "secondary", "book", showMap);
-    const mini = iconButton("Mini-jeux", "secondary atelier-entry", "trophy", showMiniGames);
-    const carnet = iconButton("Carnet de service", "secondary carnet-entry", "book", () => showNotebook());
-    const quick = iconButton("Relève express", "secondary", "chip", () => openExpress(false));
-    const reflex = iconButton("Fiches réflexes", "secondary", "book", showReflexes);
+    const browse = iconButton("Explorer la salle", "secondary mobile-tab-duplicate", "book", showMap);
+    const mini = iconButton("Mini-jeux", "secondary atelier-entry app-shortcut", "trophy", showMiniGames);
+    const carnet = iconButton("Carnet de service", "secondary carnet-entry mobile-tab-duplicate", "book", () => showNotebook());
+    const quick = iconButton("Relève express", "secondary app-shortcut", "chip", () => openExpress(false));
+    const reflex = iconButton("Fiches réflexes", "secondary mobile-tab-duplicate", "book", showReflexes);
     const install = element("button", "button install-cta");
     install.id = "installer-accueil";
     install.type = "button";
@@ -751,6 +778,13 @@
         ...(attempt ? [["Répondues", countAnswered() + " sur " + questions.length]] : []),
       ])),
     ];
+    if (attempt) blocks.push(fixed(() => {
+      const meter = element("progress", "progress mobile-service-progress");
+      meter.max = questions.length;
+      meter.value = countAnswered();
+      meter.setAttribute("aria-label", "Questions traitées");
+      return meter;
+    }));
     if (updatedCatalogue) {
       blocks.push(readable("Le questionnaire a changé. Commencez une nouvelle session pour répondre à sa version actuelle.",
         (text) => element("p", "notice quiz-readable", text)));
@@ -963,7 +997,7 @@
         actions.push(iconButton("Reprendre l’entraînement", "secondary", "review", () => startPractice()));
       }
     }
-    if (notebookAvailable) actions.push(iconButton("Carnet de service", "secondary", "book", () => showNotebook()));
+    if (notebookAvailable) actions.push(iconButton("Carnet de service", "secondary mobile-tab-duplicate", "book", () => showNotebook()));
     showScreen({name: "map", title: "Carte de la salle", back: homeAction(), blocks: [intro, ...tiles],
       pageTag: "ul", pageClass: "map-list", actions});
   }
@@ -2144,6 +2178,39 @@
   confirmation.addEventListener("cancel", (event) => {
     event.preventDefault();
     closeConfirmation(false);
+  });
+
+  informationButton.append(icon("info"));
+  informationButton.hidden = false;
+  const offlineStatus = document.querySelector("#statut-hors-ligne");
+  const informationStatus = [
+    {source: offlineStatus, target: document.querySelector("#infos-hors-ligne"), fallback: "État non vérifié"},
+    {source: storageStatus, target: document.querySelector("#infos-stockage")},
+  ];
+  function refreshInformationStatus() {
+    for (const {source, target, fallback} of informationStatus) {
+      const current = source.textContent || fallback;
+      if (target.textContent !== current) target.textContent = current;
+    }
+  }
+  const informationObserver = new MutationObserver(refreshInformationStatus);
+  informationButton.addEventListener("click", () => {
+    refreshInformationStatus();
+    document.querySelector("#infos-verification").textContent =
+      document.querySelector("#verification-reglementaire").textContent;
+    information.showModal();
+    for (const {source} of informationStatus) {
+      informationObserver.observe(source, {childList: true, characterData: true, subtree: true});
+    }
+  });
+  information.addEventListener("close", () => informationObserver.disconnect());
+  document.querySelector("#infos-textes").addEventListener("click", () => {
+    information.close();
+    showThemes();
+  });
+  document.querySelector("#infos-conception").addEventListener("click", () => {
+    information.close();
+    showCredits();
   });
 
   referenceLink.closest("nav").hidden = false;

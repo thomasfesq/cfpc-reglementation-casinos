@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0a211b">
   <title>Réglementation des jeux en casino | CFPC</title>
@@ -15,8 +15,9 @@
   <link rel="stylesheet" href="./experience.css?v=ebf142ebf452">
   <link rel="stylesheet" href="./atelier.css?v=3d701f1d4dab">
   <link rel="stylesheet" href="./carnet.css?v=c74860e0a6de">
+  <link rel="stylesheet" href="./mobile.css?v=062f397cc017">
   <script src="./questions.js?v=2816850df785" defer></script>
-  <script src="./pictos.js?v=034c9591f1ce" defer></script>
+  <script src="./pictos.js?v=cb01fc64d5a5" defer></script>
   <script src="./histoires.js?v=a52646a95c1b" defer></script>
   <script src="./missions.js?v=1985e5ce2592" defer></script>
   <script src="./terrain.js?v=f3f33cabd76c" defer></script>
@@ -24,7 +25,7 @@
   <script src="./installation.js?v=fd0d5cb59c65" defer></script>
   <script src="./atelier-cas.js?v=9261d3d33d7a" defer></script>
   <script src="./carnet-cas.js?v=7d90af204936" defer></script>
-  <script src="./quiz-jeu.js?v=604d892c1a18" defer></script>
+  <script src="./quiz-jeu.js?v=24161fc79615" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -36,6 +37,7 @@
         <button class="button text map-nav" id="lien-carte" type="button">Carte</button>
         <a href="#themes" id="lien-references"><span class="book-mark" aria-hidden="true"></span>Textes officiels</a>
       </nav>
+      <button id="infos-application" class="application-info" type="button" aria-label="Informations sur l’application" hidden></button>
     </div>
   </header>
 
@@ -47,6 +49,7 @@
     <span id="statut-stockage" role="status">Progression enregistrée sur cet appareil</span>
     <span id="statut-hors-ligne" role="status" hidden></span>
     <button id="lien-conception" class="credit-link" type="button" hidden>Références de conception</button>
+    <nav id="navigation-mobile" class="application-nav" aria-label="Navigation principale" hidden></nav>
   </footer>
 
   <template id="modele-credits">
@@ -66,6 +69,27 @@
       <div class="actions dialog-actions">
         <button class="button secondary" value="cancel" autofocus>Annuler</button>
         <button class="button primary" value="reset">Recommencer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="informations-application" class="application-sheet" aria-labelledby="titre-informations">
+    <form method="dialog">
+      <div class="application-sheet-header">
+        <h2 id="titre-informations">Informations sur l’application</h2>
+        <button class="button secondary" value="close" autofocus>Fermer</button>
+      </div>
+      <dl>
+        <dt>Utilisation hors connexion</dt>
+        <dd id="infos-hors-ligne" aria-live="polite"></dd>
+        <dt>Progression</dt>
+        <dd id="infos-stockage" aria-live="polite"></dd>
+        <dt>Vérification réglementaire</dt>
+        <dd id="infos-verification"></dd>
+      </dl>
+      <div class="application-sheet-actions">
+        <button id="infos-textes" class="button secondary" type="button">Textes officiels</button>
+        <button id="infos-conception" class="button text" type="button">Références de conception</button>
       </div>
     </form>
   </dialog>

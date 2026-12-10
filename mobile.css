@@ -1,0 +1,320 @@
+/* Coque mobile CFPC. Les couleurs et pictogrammes sont ceux du parcours. */
+.application-info, .application-nav, .mobile-service-progress { display: none; }
+
+@media (max-width: 43.75rem) and (orientation: portrait) {
+  :root {
+    --app-surface: #102a24;
+    --app-raised: #1a3b30;
+    --app-line: #38564a;
+    --app-ink: #fff7e6;
+    --app-muted: #c9d5c9;
+    --app-accent: #ffd493;
+    --app-gutter: 1rem;
+    --app-radius: 1.15rem;
+    --app-hit-size: 2.75rem;
+  }
+
+  body {
+    background: radial-gradient(ellipse at 92% -12%, #264d3e, transparent 64%), #0e241f;
+  }
+
+  .header {
+    position: relative;
+    padding-block-start: env(safe-area-inset-top);
+    background: var(--app-surface);
+    border-color: var(--app-line);
+  }
+
+  .header-inner, .main.frame {
+    inline-size: calc(100% - 2 * var(--app-gutter));
+  }
+
+  .header-inner {
+    min-block-size: 3.5rem;
+    gap: .6rem;
+  }
+
+  .header .brand {
+    min-block-size: var(--app-hit-size);
+    font-size: 1.24rem;
+    letter-spacing: -.025em;
+  }
+
+  .header .brand-symbol { inline-size: 1.7rem; }
+  .header .header-label { display: grid; margin-inline-end: auto; padding-inline-start: .65rem; }
+  .header-label > span { display: none; }
+  .header .header-nav { display: none; }
+
+  .application-info:not([hidden]) {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--app-hit-size);
+    block-size: var(--app-hit-size);
+    margin-inline-start: auto;
+    border: 1px solid var(--app-line);
+    border-radius: 50%;
+    background: var(--app-raised);
+    color: var(--app-ink);
+    cursor: pointer;
+  }
+
+  .application-info .picto { inline-size: 1.18rem; block-size: 1.18rem; }
+
+  .quiz-home { scroll-padding-block-end: calc(5rem + env(safe-area-inset-bottom)); }
+  .quiz-home .main { padding-block-start: .85rem; }
+  .quiz-home .quiz-screen--home { min-block-size: 0; gap: .75rem; }
+  .quiz-home .quiz-screen--home .quiz-stage {
+    position: relative;
+    isolation: isolate;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: stretch;
+    min-block-size: clamp(14.5rem, 43vh, 23rem);
+    border: 1px solid var(--app-line);
+    border-radius: var(--app-radius);
+    overflow: hidden;
+    background: #192e23;
+  }
+
+  .quiz-home .quiz-screen--home .hero-visual {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    block-size: 100%;
+    border: 0;
+    border-radius: inherit;
+    box-shadow: none;
+  }
+
+  .quiz-home .quiz-screen--home .hero-photo { object-position: 54% 37%; }
+  .quiz-home .quiz-screen--home .hero-visual::before {
+    background: linear-gradient(180deg, rgb(8 24 18 / 5%), rgb(8 24 18 / 84%) 48%, #081812 95%);
+  }
+  .quiz-home .quiz-screen--home .hero-visual::after { content: none; }
+
+  .quiz-home .quiz-screen--home .hero-copy {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: end;
+    min-inline-size: 0;
+    padding: clamp(1rem, 5vw, 1.65rem);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--app-ink);
+    box-shadow: none;
+  }
+
+  .quiz-home .quiz-screen--home .hero-copy :focus-visible { outline-color: var(--app-accent); }
+  .quiz-home .quiz-screen--home .eyebrow {
+    gap: .42rem;
+    margin: 0;
+    color: var(--app-accent);
+    font-size: .65rem;
+    letter-spacing: .14em;
+  }
+  .quiz-home .quiz-screen--home .eyebrow::before { inline-size: .8rem; }
+  .quiz-home .quiz-screen--home .hero-title {
+    margin-block-start: .42rem;
+    color: var(--app-ink);
+    font-size: clamp(1.85rem, 8.6vw, 3.15rem);
+    text-wrap: initial;
+  }
+  .quiz-home .quiz-screen--home .hero-subject { color: #ffe0ad; }
+  .quiz-home .quiz-screen--home .hero-intro {
+    max-inline-size: 37ch;
+    margin-block-start: .48rem;
+    color: var(--app-ink);
+    font-size: .86rem;
+    line-height: 1.36;
+  }
+  .quiz-home .quiz-screen--home .overview { margin-block-start: .65rem; color: var(--app-accent); }
+  .quiz-home .quiz-screen--home .stat-row { gap: .2rem; }
+  .quiz-home .quiz-screen--home .stat-row dt { color: var(--app-muted); }
+  .quiz-home .quiz-screen--home .stat-row + .stat-row { padding-inline-start: .5rem; border-color: var(--app-line); }
+
+  .quiz-screen--home .mobile-service-progress {
+    display: block;
+    inline-size: 100%;
+    block-size: .35rem;
+    margin-block-start: .52rem;
+  }
+
+  .quiz-home .quiz-screen--home .screen-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .55rem;
+  }
+
+  .quiz-screen .screen-actions > .mobile-tab-duplicate { display: none; }
+  .quiz-home .quiz-screen--home .screen-actions > .primary {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-content: center;
+    min-block-size: 3.25rem;
+    padding-inline: .7rem;
+    border-radius: .82rem;
+    background: linear-gradient(115deg, #ffe1af, #f8cb85);
+    color: #162a21;
+    font-size: .95rem;
+  }
+
+  .quiz-home .quiz-screen--home .screen-actions > .app-shortcut {
+    display: grid;
+    grid-column: auto;
+    align-content: center;
+    justify-content: start;
+    justify-items: start;
+    gap: .28rem;
+    min-block-size: 3.65rem;
+    padding: .5rem .65rem;
+    border: 1px solid var(--app-line);
+    border-radius: .78rem;
+    background: var(--app-raised);
+    color: var(--app-ink);
+    text-align: start;
+    font-size: .8rem;
+    line-height: 1.2;
+  }
+  .quiz-home .quiz-screen--home .app-shortcut .picto { color: var(--app-accent); }
+
+  .pwa-install-offered.quiz-home .quiz-screen--home .install-cta {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    order: 2;
+    min-height: 3.25rem;
+    border-radius: .78rem;
+    border-color: #527060;
+    background: #244337;
+    color: var(--app-ink);
+    text-align: start;
+  }
+
+  .quiz-home .quiz-screen--home .install-cta .install-copy span { color: var(--app-muted); }
+  .quiz-home .quiz-screen--home .install-cta .install-phone { color: var(--app-accent); }
+
+  .footer.frame {
+    inline-size: 100%;
+    padding: 0;
+    background: var(--app-surface);
+    border-color: var(--app-line);
+    align-content: start;
+    justify-content: center;
+  }
+  .footer > :not(.application-nav, #statut-hors-ligne, #statut-stockage[data-session-only]) { display: none; }
+  .footer:has(.application-nav[hidden]):not(:has(#statut-stockage[data-session-only])) { display: none; }
+  .footer #statut-stockage[data-session-only] {
+    inline-size: 100%;
+    padding: .36rem var(--app-gutter);
+    background: #382a18;
+    color: #ffe0ad;
+    text-align: center;
+  }
+  .quiz-home .footer {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 3;
+  }
+
+  .quiz-home #statut-hors-ligne:not([hidden]) {
+    inline-size: 100%;
+    padding: .32rem var(--app-gutter);
+    color: var(--app-muted);
+    font-size: .68rem;
+    text-align: center;
+  }
+
+  .application-nav:not([hidden]) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    width: 100%;
+    padding: .24rem var(--app-gutter) max(.35rem, env(safe-area-inset-bottom));
+  }
+  .footer .application-nav .application-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .14rem;
+    min-block-size: var(--app-hit-size);
+    min-inline-size: 0;
+    border: 0;
+    border-radius: .7rem;
+    background: transparent;
+    color: var(--app-muted);
+    font-size: .68rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .application-tab-icon {
+    display: grid;
+    place-items: center;
+    min-inline-size: 2.52rem;
+    block-size: 1.6rem;
+    border-radius: 1rem;
+  }
+
+  .application-tab-icon .picto { inline-size: 1.17rem; block-size: 1.17rem; }
+  .footer .application-nav .application-tab[aria-current="page"] { color: var(--app-ink); }
+  .application-tab[aria-current="page"] .application-tab-icon {
+    background: var(--app-accent);
+    color: #23332a;
+  }
+
+  .quiz-screen--decision .page-nav .button.primary { border-radius: .82rem; }
+  .quiz-screen .screen-context { letter-spacing: .055em; }
+  .app-shortcut:active, .application-tab:active .application-tab-icon { filter: brightness(1.15); }
+
+  dialog.application-sheet {
+    inset: auto 0 0;
+    inline-size: 100%;
+    max-inline-size: none;
+    max-block-size: calc(100dvh - env(safe-area-inset-top));
+    margin: 0;
+    padding: 1.25rem var(--app-gutter) max(1.25rem, env(safe-area-inset-bottom));
+    border: 1px solid var(--app-line);
+    border-radius: 1.2rem 1.2rem 0 0;
+    background: var(--app-surface);
+    color: var(--app-ink);
+  }
+
+  .application-sheet-header { display: flex; align-items: start; justify-content: space-between; gap: .65rem; }
+  .application-sheet-header h2 { font-size: 1.27rem; }
+  .application-sheet :is(dd, dt, button) { margin: 0; }
+  .application-sheet dt { color: var(--app-ink); font-weight: 700; }
+  .application-sheet dd { margin-block: .12rem .72rem; color: var(--app-muted); }
+  .application-sheet-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .application-sheet .button { min-block-size: var(--app-hit-size); }
+  .application-sheet .button.secondary { border-color: #698778; background: var(--app-raised); color: var(--app-ink); }
+  .application-sheet .button.text { color: var(--app-accent); }
+
+  @media (hover: none) {
+    .quiz-screen .quiz-page > .button.atelier-card:not(:disabled):hover {
+      background: linear-gradient(110deg, #fffdf5a8, transparent 85%) var(--paper);
+    }
+  }
+
+  @media (min-height: 43.75rem) {
+    .quiz-home .quiz-screen--home .screen-actions > .app-shortcut { min-block-size: 4.65rem; }
+  }
+
+  @media (max-height: 38.75rem) {
+    .quiz-home .quiz-screen--home .quiz-stage { min-block-size: 13.45rem; }
+    .quiz-home .quiz-screen--home .screen-actions > .app-shortcut { min-block-size: var(--app-hit-size); }
+  }
+}
+
+@media (max-width: 56.25rem) and (orientation: landscape) {
+  :is(.header-inner, .main.frame, .footer.frame) {
+    inline-size: calc(100% - max(1rem, env(safe-area-inset-left)) - max(1rem, env(safe-area-inset-right)));
+  }
+}
+
+@media (display-mode: standalone) {
+  .skip-link:focus { inset-block-start: calc(.5rem + env(safe-area-inset-top)); }
+}
