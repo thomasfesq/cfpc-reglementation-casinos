@@ -1,4 +1,13 @@
 /* Coque mobile CFPC. Les couleurs et pictogrammes sont ceux du parcours. */
+/* En mode plein écran, la gouttière du système s’ajoute à celle du site. */
+:root {
+  --app-safe-left: env(safe-area-inset-left, 0px);
+  --app-safe-right: env(safe-area-inset-right, 0px);
+}
+body { padding-inline: var(--app-safe-left) var(--app-safe-right); }
+.header { padding-block-start: env(safe-area-inset-top, 0px); }
+.skip-link:focus { inset-inline-start: calc(1rem + var(--app-safe-left)); }
+
 .application-info, .application-nav, .mobile-service-progress { display: none; }
 
 @media (max-width: 43.75rem) and (orientation: portrait) {
@@ -20,7 +29,6 @@
 
   .header {
     position: relative;
-    padding-block-start: env(safe-area-inset-top);
     background: var(--app-surface);
     border-color: var(--app-line);
   }
@@ -309,10 +317,8 @@
   }
 }
 
-@media (max-width: 56.25rem) and (orientation: landscape) {
-  :is(.header-inner, .main.frame, .footer.frame) {
-    inline-size: calc(100% - max(1rem, env(safe-area-inset-left)) - max(1rem, env(safe-area-inset-right)));
-  }
+@media (orientation: landscape) {
+  body { padding-block-end: env(safe-area-inset-bottom, 0px); }
 }
 
 @media (display-mode: standalone) {
