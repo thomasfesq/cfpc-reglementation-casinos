@@ -83,12 +83,7 @@ p, h1, h2, h3 { margin: 0; }
   color: var(--muted);
   font-size: .84rem;
 }
-.footer-status {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .25rem 1rem;
-}
-#statut-hors-ligne[data-ready="true"] { color: var(--green); }
+body:not(:has(.quiz-screen--home)) #statut-hors-ligne { display: none; }
 .skip-link {
   position: fixed;
   z-index: 2;

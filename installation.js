@@ -8,9 +8,8 @@
   const preparing = "Préparation du hors connexion…";
   offlineStatus.hidden = false;
 
-  function showOfflineStatus(text, ready = false) {
+  function showOfflineStatus(text) {
     if (offlineStatus.textContent !== text) offlineStatus.textContent = text;
-    offlineStatus.dataset.ready = String(ready);
   }
 
   if (!window.isSecureContext || !("serviceWorker" in navigator)) {
@@ -37,7 +36,7 @@
       clearTimeout(deadline);
       channel.port1.close();
       if (check === generation && workers.controller === current) {
-        showOfflineStatus(ready ? "Prêt pour le hors connexion" : unavailable, ready);
+        showOfflineStatus(ready ? "Prêt pour le hors connexion" : unavailable);
       }
     }
 
