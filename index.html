@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./assets/cfpc-192.png">
   <link rel="apple-touch-icon" href="./assets/cfpc-192.png">
-  <link rel="stylesheet" href="./styles.css?v=5b145468afda">
+  <link rel="stylesheet" href="./styles.css?v=51917da0e3f3">
   <link rel="stylesheet" href="./parcours.css?v=d037b6d45264">
   <link rel="stylesheet" href="./jeu.css?v=1aaaba0b2c5d">
   <link rel="stylesheet" href="./experience.css?v=ebf142ebf452">
@@ -21,10 +21,10 @@
   <script src="./missions.js?v=1985e5ce2592" defer></script>
   <script src="./terrain.js?v=f3f33cabd76c" defer></script>
   <script src="./experience.js?v=c9d0be609b79" defer></script>
-  <script src="./installation.js?v=b9ed36b9fb32" defer></script>
+  <script src="./installation.js?v=01b5db555e08" defer></script>
   <script src="./atelier-cas.js?v=9261d3d33d7a" defer></script>
   <script src="./carnet-cas.js?v=7d90af204936" defer></script>
-  <script src="./quiz-jeu.js?v=2a3e8f6cd6ff" defer></script>
+  <script src="./quiz-jeu.js?v=5a01d2e981e8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -44,7 +44,10 @@
 
   <footer class="frame footer">
     <span>CFPC · Réglementation française vérifiée le <time datetime="2026-11-22">22 novembre 2026</time></span>
-    <span id="statut-stockage" role="status">Progression enregistrée sur cet appareil</span>
+    <div class="footer-status">
+      <span id="statut-stockage" role="status">Progression enregistrée sur cet appareil</span>
+      <span id="statut-hors-ligne" role="status" hidden></span>
+    </div>
     <button id="lien-conception" class="credit-link" type="button" hidden>Références de conception</button>
   </footer>
 

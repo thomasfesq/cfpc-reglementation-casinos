@@ -2,7 +2,7 @@
 
 const scope = self.registration.scope;
 const cachePrefix = "cfpc-quiz:" + scope + ":";
-const cacheName = cachePrefix + "c0f0bcdf41ec2726";
+const cacheName = cachePrefix + "e5a4f133029a3fd9";
 
 // Each install verifies the exact bytes of the whole version before activation.
 const assets = {
@@ -24,16 +24,16 @@ const assets = {
   "experience.css?v=ebf142ebf452": "sha256-6/FC6/RS2hd4vhyTKK9x+vZ3FKaRvhFUpiov9zbz0rE=",
   "experience.js?v=c9d0be609b79": "sha256-ydC+YJt507Fb3WKFZoV1OnlJ1Xwd8GiJycnYPpp5jWU=",
   "histoires.js?v=a52646a95c1b": "sha256-pSZGqVwbkOLxh6Y1UEDBTQtBgJ9xgt3CMoPBQ0qa0cA=",
-  "index.html": "sha256-e4Ix15DiJo2z8fbgDQH6U3D9w6INRq9afpsCMuaLZmU=",
-  "installation.js?v=b9ed36b9fb32": "sha256-ue02ufsyl1jD8thAPuwvr8FxDaUnh3nbhhalA/6K6Y8=",
+  "index.html": "sha256-DffDvwTmOSRWa0Ey9kgyx7kBrqO4w20wnbm2KUSB8Aw=",
+  "installation.js?v=01b5db555e08": "sha256-AbXbVV4Im63dvqiiid1Pg3GwJlEeDmm/LFL9SGMUrmw=",
   "jeu.css?v=1aaaba0b2c5d": "sha256-Gqq6Cyxd4m9qCalBGlABtmz/o85nKacqnXab4k94feM=",
   "manifest.webmanifest": "sha256-9vdtJ0uShf4J5tHizu8495bxrFer/ryNT9X/tGxmzbk=",
   "missions.js?v=1985e5ce2592": "sha256-GYXlziWS3wtbT0x5n0n1E2wZRwbUB5xbAFYqrcmFG4g=",
   "parcours.css?v=d037b6d45264": "sha256-0De21FJkn2ykhi5KfDM4KLZ3F9/JXGtwrC29ko2HA68=",
   "pictos.js?v=034c9591f1ce": "sha256-A0yVkfHOGXcwqSanKyhA+JycSpKp7RXnQIakjecotVQ=",
   "questions.js?v=2816850df785": "sha256-KBaFDfeFXB0giXlwH5PgaXkeRionW4LzxJ1OYR2X8P4=",
-  "quiz-jeu.js?v=2a3e8f6cd6ff": "sha256-Kj6PbNb/peBxV1DG5KValtlwRDoxhzMyy9h9gXWmSUE=",
-  "styles.css?v=5b145468afda": "sha256-WxRUaK/aLdbAicJUbmnuehfc5ZKn9EpTbcyZDb37/nI=",
+  "quiz-jeu.js?v=5a01d2e981e8": "sha256-WgHS6YHoPJKc2ekGtLtuJoYkB9bXaVAskCk3NK8Wm+w=",
+  "styles.css?v=51917da0e3f3": "sha256-UZF9oOPzKbYLyvcjqQI2k9AjIzTcW5m9uD/LOIidy64=",
   "terrain.js?v=f3f33cabd76c": "sha256-8/M8q9dsLELyyTLALWyg802LBnbKzHj1vIeiOA71lrM="
 };
 const urls = new Map(Object.entries(assets).map(([path, integrity]) =>
@@ -78,6 +78,23 @@ self.addEventListener("activate", (event) => {
     await Promise.allSettled(keys.slice(0, -2).map((key) => caches.delete(key)));
     await self.clients.claim();
   })());
+});
+
+self.addEventListener("message", (event) => {
+  const reply = event.ports[0];
+  if (!reply || event.data?.type !== "cfpc:offline-status") return;
+  event.waitUntil((async () => {
+    let ready = false;
+    try {
+      if (await caches.has(cacheName)) {
+        const cache = await caches.open(cacheName);
+        const stored = new Set((await cache.keys()).map(({url}) => url));
+        ready = Array.from(urls.keys()).every((url) => stored.has(url));
+      }
+    } finally {
+      reply.postMessage({ready});
+    }
+  })().catch(() => {}));
 });
 
 async function previousAsset(url) {

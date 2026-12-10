@@ -2,10 +2,84 @@
 
 (() => {
   const root = document.documentElement;
-  if (!window.isSecureContext || !("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+  if (!/^https?:$/.test(location.protocol)) return;
+  const offlineStatus = document.querySelector("#statut-hors-ligne");
+  const unavailable = "Mode hors connexion indisponible";
+  const preparing = "Préparation du hors connexion…";
+  offlineStatus.hidden = false;
 
-  navigator.serviceWorker.register("./service-worker.js").catch((error) => {
-    console.warn("Le mode hors connexion du quiz est indisponible.", error);
+  function showOfflineStatus(text, ready = false) {
+    if (offlineStatus.textContent !== text) offlineStatus.textContent = text;
+    offlineStatus.dataset.ready = String(ready);
+  }
+
+  if (!window.isSecureContext || !("serviceWorker" in navigator)) {
+    showOfflineStatus(unavailable);
+    return;
+  }
+
+  const workers = navigator.serviceWorker;
+  showOfflineStatus(preparing);
+  let generation = 0;
+  let initialDeadline;
+
+  function checkOfflineStatus() {
+    const current = workers.controller;
+    if (!current) {
+      if (!navigator.onLine) showOfflineStatus(unavailable);
+      return;
+    }
+    clearTimeout(initialDeadline);
+    const check = ++generation;
+    const channel = new MessageChannel();
+
+    function finish(ready) {
+      clearTimeout(deadline);
+      channel.port1.close();
+      if (check === generation && workers.controller === current) {
+        showOfflineStatus(ready ? "Prêt pour le hors connexion" : unavailable, ready);
+      }
+    }
+
+    const deadline = setTimeout(() => finish(false), 3500);
+    channel.port1.onmessage = ({data}) => finish(data?.ready === true);
+    try {
+      current.postMessage({type: "cfpc:offline-status"}, [channel.port2]);
+    } catch {
+      finish(false);
+    }
+  }
+
+  initialDeadline = setTimeout(() => {
+    if (!workers.controller) showOfflineStatus(unavailable);
+  }, 30000);
+  workers.addEventListener("controllerchange", checkOfflineStatus);
+  window.addEventListener("online", checkOfflineStatus);
+  window.addEventListener("offline", checkOfflineStatus);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkOfflineStatus();
+  });
+
+  function watchInstall(worker) {
+    if (!worker) return;
+    function observe() {
+      if (worker.state === "redundant" && !workers.controller) {
+        clearTimeout(initialDeadline);
+        showOfflineStatus(unavailable);
+      }
+    }
+    worker.addEventListener("statechange", observe);
+    observe();
+  }
+
+  checkOfflineStatus();
+  workers.register("./service-worker.js").then((registration) => {
+    watchInstall(registration.installing);
+    registration.addEventListener("updatefound", () => watchInstall(registration.installing));
+  }).catch((error) => {
+    clearTimeout(initialDeadline);
+    if (!workers.controller) showOfflineStatus(unavailable);
+    console.warn("La mise en cache du quiz est indisponible.", error);
   });
 
   const {userAgent, userAgentData, maxTouchPoints} = navigator;

@@ -729,7 +729,7 @@
     const installCopy = element("span", "install-copy");
     const installLabel = element("strong", "", "Installer CFPC");
     installLabel.id = "libelle-installer";
-    const installBenefit = element("span", "", "Jouez aussi hors connexion");
+    const installBenefit = element("span", "", "Ajoutez CFPC à votre écran d’accueil");
     installBenefit.id = "avantage-installer";
     installCopy.append(installLabel, installBenefit);
     install.append(icon("app-install", "install-phone"), installCopy, icon("arrow-right", "install-arrow"));
@@ -1949,6 +1949,72 @@
       .filter(({question, index}) => attempt.answers[index] !== question.answer);
   }
 
+  function downloadServiceReport(correct, mastered, practice) {
+    const report = document.implementation.createHTMLDocument("Bilan du service CFPC");
+    report.documentElement.lang = "fr";
+    const encoding = report.createElement("meta");
+    encoding.setAttribute("charset", "utf-8");
+    report.head.prepend(encoding);
+    function append(parent, tag, text) {
+      const node = report.createElement(tag);
+      if (text) node.textContent = text;
+      parent.append(node);
+      return node;
+    }
+    const meta = append(report.head, "meta");
+    meta.name = "viewport";
+    meta.content = "width=device-width, initial-scale=1";
+    const robots = append(report.head, "meta");
+    robots.name = "robots";
+    robots.content = "noindex, nofollow";
+    append(report.head, "style", `
+      body { margin: 0; background: #f5f4ed; color: #152b25; font: 1rem/1.6 system-ui, sans-serif; }
+      main { box-sizing: border-box; max-width: 46rem; margin: auto; padding: 2rem 1.25rem 3rem; }
+      h1, h2, h3 { line-height: 1.25; }
+      h1 { margin-top: 0; }
+      dt, strong { font-weight: 700; }
+      dd { margin: 0 0 .65rem; }
+      section { margin-block: 1.5rem; border-top: 1px solid #bdcbc1; }
+      a { color: #15583d; overflow-wrap: anywhere; }
+      @media print {
+        body { background: white; color: black; }
+        main { max-width: none; padding: 0; }
+        section { break-inside: avoid; }
+      }
+    `);
+    const main = append(report.body, "main");
+    append(main, "h1", "Bilan du service CFPC");
+    const scores = append(main, "dl");
+    append(scores, "dt", "Score du premier passage");
+    append(scores, "dd", correct + " sur " + questions.length);
+    append(scores, "dt", "Décisions maîtrisées");
+    append(scores, "dd", mastered + " sur " + questions.length);
+    append(main, "h2", "Situations à retravailler");
+    if (practice.length === 0) append(main, "p", "Toutes les décisions sont maîtrisées.");
+    for (const index of practice) {
+      const {question, scene} = experience.cases[index];
+      const section = append(main, "section");
+      append(section, "h3", caseTitles[index] || scene.place);
+      append(section, "p", question.theme);
+      append(append(section, "p"), "strong", "Bonne décision").after(
+        report.createTextNode(" · " + question.options[question.answer]));
+      append(section, "p", question.explanation);
+      const reference = append(append(section, "p"), "a", question.article);
+      reference.href = sourceUrl(question.url);
+    }
+
+    const file = new Blob(["<!doctype html>\n", report.documentElement.outerHTML], {type: "text/html;charset=utf-8"});
+    const href = URL.createObjectURL(file);
+    const link = element("a");
+    link.href = href;
+    link.download = "Bilan-du-service-CFPC.html";
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 30000);
+  }
+
   function showSummary() {
     const errors = wrongAnswers();
     const correct = questions.length - errors.length;
@@ -1975,6 +2041,7 @@
       const controls = element("div", "actions");
       controls.append(button("Résultats par thème", "secondary", showTopicResults));
       if (errors.length) controls.append(button("Revoir les erreurs", "secondary", () => showReview(0)));
+      controls.append(button("Télécharger mon bilan", "secondary", () => downloadServiceReport(correct, mastered, practice)));
       card.append(controls);
       return card;
     }));
