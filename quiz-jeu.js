@@ -1984,6 +1984,14 @@
     `);
     const main = append(report.body, "main");
     append(main, "h1", "Bilan du service CFPC");
+    const now = new Date();
+    const date = new Intl.DateTimeFormat("fr-FR", {dateStyle: "long"}).format(now);
+    append(main, "p", "Bilan établi le " + date + ".");
+    const lastReview = document.querySelector("#verification-reglementaire");
+    if (lastReview) {
+      const note = append(main, "p", "Réglementation vérifiée le ");
+      note.append(lastReview.cloneNode(true), ".");
+    }
     const scores = append(main, "dl");
     append(scores, "dt", "Score du premier passage");
     append(scores, "dd", correct + " sur " + questions.length);

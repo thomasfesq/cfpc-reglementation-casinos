@@ -20,10 +20,15 @@
   const workers = navigator.serviceWorker;
   showOfflineStatus(preparing);
   let generation = 0;
+  let registration;
   let initialDeadline;
 
+  function activeWorker() {
+    return registration?.active ?? workers.controller;
+  }
+
   function checkOfflineStatus() {
-    const current = workers.controller;
+    const current = activeWorker();
     if (!current) {
       if (!navigator.onLine) showOfflineStatus(unavailable);
       return;
@@ -35,22 +40,23 @@
     function finish(ready) {
       clearTimeout(deadline);
       channel.port1.close();
-      if (check === generation && workers.controller === current) {
-        showOfflineStatus(ready ? "Prêt pour le hors connexion" : unavailable);
-      }
+      if (check !== generation || activeWorker() !== current) return;
+      if (ready === true) showOfflineStatus("Prêt pour le hors connexion");
+      else if (registration?.installing || registration?.waiting) showOfflineStatus(preparing);
+      else showOfflineStatus(ready === false ? unavailable : "Mode hors connexion à vérifier");
     }
 
-    const deadline = setTimeout(() => finish(false), 3500);
-    channel.port1.onmessage = ({data}) => finish(data?.ready === true);
+    const deadline = setTimeout(finish, 3500);
+    channel.port1.onmessage = ({data}) => finish(data?.ready);
     try {
       current.postMessage({type: "cfpc:offline-status"}, [channel.port2]);
     } catch {
-      finish(false);
+      finish();
     }
   }
 
   initialDeadline = setTimeout(() => {
-    if (!workers.controller) showOfflineStatus(unavailable);
+    if (!activeWorker() && !registration?.installing && !registration?.waiting) showOfflineStatus(unavailable);
   }, 30000);
   workers.addEventListener("controllerchange", checkOfflineStatus);
   window.addEventListener("online", checkOfflineStatus);
@@ -62,7 +68,8 @@
   function watchInstall(worker) {
     if (!worker) return;
     function observe() {
-      if (worker.state === "redundant" && !workers.controller) {
+      if (worker.state === "activated") checkOfflineStatus();
+      if (worker.state === "redundant" && !activeWorker()) {
         clearTimeout(initialDeadline);
         showOfflineStatus(unavailable);
       }
@@ -72,12 +79,14 @@
   }
 
   checkOfflineStatus();
-  workers.register("./service-worker.js").then((registration) => {
+  workers.register("./service-worker.js").then((result) => {
+    registration = result;
     watchInstall(registration.installing);
     registration.addEventListener("updatefound", () => watchInstall(registration.installing));
+    checkOfflineStatus();
   }).catch((error) => {
     clearTimeout(initialDeadline);
-    if (!workers.controller) showOfflineStatus(unavailable);
+    if (!activeWorker()) showOfflineStatus(unavailable);
     console.warn("La mise en cache du quiz est indisponible.", error);
   });
 
