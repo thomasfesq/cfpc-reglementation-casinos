@@ -121,9 +121,10 @@
 
   function updateStorageStatus() {
     const status = pendingDraftWrites ? "Enregistrement de la réponse…" : restoredFromAnotherWindow
-      ? "Progression récupérée depuis l’autre fenêtre"
+      ? "Progression récupérée depuis une autre fenêtre. Vérifiez votre sélection."
       : saved ? "Progression enregistrée sur cet appareil" : "Progression conservée pendant cette session";
     storageStatus.toggleAttribute("data-session-only", !saved);
+    storageStatus.toggleAttribute("data-sync-notice", restoredFromAnotherWindow);
     if (storageStatus.textContent !== status) storageStatus.textContent = status;
   }
 
@@ -535,17 +536,18 @@
 
   const screenHelp = {
     home: "home", map: "map", area: "map", briefing: "briefing", question: "decision",
-    feedback: "feedback", reaction: "feedback", "quick-question": "quick", "quick-reaction": "feedback",
+    feedback: "feedback", reaction: "reaction", "quick-question": "quick", "quick-reaction": "reaction",
     "quick-correction": "feedback", "activity-feedback": "feedback",
-    "mini-reaction": "feedback", "mini-correction": "feedback", review: "feedback",
+    "mini-reaction": "reaction", "mini-correction": "feedback", review: "feedback",
     "mini-hub": "games", "mini-document": "document", "mini-decision": "direct",
-    "mini-chronology": "timeline", timeline: "timeline", dossier: "dossier", clue: "dossier",
+    "mini-chronology": "timeline", timeline: "timeline", dossier: "dossier", clue: "clue",
+    "dossier-result": "investigationResult", "mini-summary": "gameResult", "quick-summary": "quickResult",
     carnet: "notebook", "stamp-detail": "notebook", reflexes: "reference", reflex: "reference",
-    themes: "reference", sources: "reference", summary: "summary", "summary-topics": "summary",
+    themes: "reference", sources: "reference", summary: "summary", "summary-topics": "topicResult",
   };
 
   function showScreen(config, withFocus = true) {
-    const topic = screenHelp[config.name] || (config.submit ? "decision" : "feedback");
+    const topic = config.name === "credits" ? null : screenHelp[config.name] || (config.submit ? "decision" : "feedback");
     window.CFPC_HELP?.set(topic);
     document.documentElement.classList.remove("quiz-pilot");
     const activeTab = mobileDestinations.findIndex(({screens}) => screens.includes(config.name));
@@ -2201,7 +2203,7 @@
         }
         showScreen(opener.config, false);
         if (currentScreen.pages[opener.index]) setPage(currentScreen, opener.index, false);
-        focusOn(creditLink);
+        focusOn(informationButton.getClientRects().length ? informationButton : creditLink);
       },
     };
     showScreen({

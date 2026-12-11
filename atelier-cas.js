@@ -1,6 +1,6 @@
 window.CFPC_ATELIER = {
   bureau: {
-    intro: "Vous contrôlez le bon d’un jackpot payé en caisse. Repérez le champ manquant, puis touchez Vérifier le champ.",
+    intro: "Vous contrôlez en caisse le bon d’un jackpot qui dépasse la limite de paiement automatique de la machine. Repérez le champ manquant, puis touchez Vérifier le champ.",
     reference: "Caisse · Machines à sous",
     fields: [
       { label: "N° casino de la machine", value: "042" },

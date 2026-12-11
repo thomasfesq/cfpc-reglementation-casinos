@@ -29,6 +29,10 @@
       "Regardez les éléments de la scène, puis touchez l’action que vous choisiriez. Ce choix ouvre directement le retour.",
       "Lisez la réaction et le bon réflexe avant de passer à la suite.",
     ]],
+    reaction: ["Lire la réaction à votre décision", [
+      "Lisez ce que le personnage dit après votre choix.",
+      "Touchez Voir la correction pour connaître le bon réflexe et son explication.",
+    ]],
     feedback: ["Comprendre votre résultat", [
       "Comparez votre choix au bon réflexe. L’explication précise pourquoi il s’applique à cette situation.",
       "Quand un texte officiel est proposé, son lien s’ouvre dans un autre onglet et nécessite une connexion. Utilisez ensuite le bouton de poursuite pour continuer.",
@@ -49,6 +53,22 @@
       "Ouvrez les trois indices. Dans chacun, revenez aux indices après la lecture.",
       "Reconstituez la chronologie, prenez les deux décisions, puis ouvrez le bilan de l’enquête.",
     ]],
+    clue: ["Lire un indice", [
+      "Relevez le fait rapporté et la personne qui le signale. Vous pourrez rouvrir cet indice plus tard.",
+      "Touchez Retour aux indices pour ouvrir les autres pièces.",
+    ]],
+    investigationResult: ["Lire le bilan de l’enquête", [
+      "Consultez votre résultat et les références officielles des deux décisions.",
+      "Refaire l’enquête relance les indices et la chronologie. Retour au bilan vous ramène à votre prise de service.",
+    ]],
+    gameResult: ["Revoir vos décisions à l’accueil", [
+      "Le résultat indique combien de demandes vous avez bien traitées. Relisez le réflexe associé à chaque demande.",
+      "Touchez Rejouer pour vous entraîner de nouveau sur les trois demandes.",
+    ]],
+    quickResult: ["Lire le bilan de la relève", [
+      "Consultez les réponses correctes et les réflexes à retravailler.",
+      "Ouvrez une fiche réflexe pour retrouver la règle ou choisissez Faire une autre relève pour continuer.",
+    ]],
     notebook: ["Gagner les tampons du carnet", [
       "Ouvrez une carte du carnet pour trouver une situation propre à cet espace.",
       "Répondez correctement pour obtenir son tampon. Vous pouvez rejouer une situation à revoir ou consulter les tampons déjà obtenus.",
@@ -60,6 +80,10 @@
     summary: ["Utiliser votre bilan", [
       "Consultez les résultats par thème et ouvrez les réponses à revoir. Les situations d’entraînement vous permettent de réessayer un réflexe dans un autre cas.",
       "Téléchargez le bilan si vous souhaitez en conserver une copie. Vous pouvez aussi ouvrir l’enquête finale depuis le bilan du service.",
+    ]],
+    topicResult: ["Comprendre les résultats par thème", [
+      "Chaque ligne indique combien de situations de ce thème ont été réussies.",
+      "Touchez Retour au bilan pour revoir vos erreurs ou choisir un entraînement.",
     ]],
     extra: ["Choisir une mission", [
       "Ouvrez Un écart à la clôture pour suivre les conséquences de vos décisions ou La ronde de surveillance pour vérifier les éléments de la salle.",
@@ -85,10 +109,14 @@
 
   let current = topics.home;
   window.CFPC_HELP = {
-    set(topic) { current = topics[topic] || topics.home; },
+    set(topic) {
+      current = topics[topic];
+      button.hidden = !current;
+    },
   };
   button.hidden = false;
   button.addEventListener("click", () => {
+    if (!current) return;
     title.textContent = current[0];
     steps.replaceChildren(...current[1].map((text) => {
       const item = document.createElement("li");

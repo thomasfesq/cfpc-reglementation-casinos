@@ -16,6 +16,7 @@ body { padding-inline: var(--app-safe-left) var(--app-safe-right); }
   color: var(--paper);
   font-size: .86rem;
 }
+.header .aide-ecran[hidden] { display: none; }
 .header .aide-ecran + .application-info { margin-inline-start: 0; }
 dialog.aide-parcours {
   max-block-size: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - .5rem);
@@ -232,9 +233,9 @@ dialog.aide-parcours {
     align-content: start;
     justify-content: center;
   }
-  .footer > :not(.application-nav, #statut-hors-ligne, #statut-stockage[data-session-only]) { display: none; }
-  .footer:has(.application-nav[hidden]):not(:has(#statut-stockage[data-session-only])) { display: none; }
-  .footer #statut-stockage[data-session-only] {
+  .footer > :not(.application-nav, #statut-hors-ligne, #statut-stockage:is([data-session-only], [data-sync-notice])) { display: none; }
+  .footer:has(.application-nav[hidden]):not(:has(#statut-stockage:is([data-session-only], [data-sync-notice]))) { display: none; }
+  .footer #statut-stockage:is([data-session-only], [data-sync-notice]) {
     inline-size: 100%;
     padding: .36rem var(--app-gutter);
     background: #382a18;
