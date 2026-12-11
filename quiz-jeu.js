@@ -521,7 +521,7 @@
   const mobileDestinations = [
     {label: "Accueil", name: "Accueil", icon: "home", screens: ["home"], open: () => showHome()},
     {label: "Salle", name: "Explorer la salle", icon: "map", screens: ["map", "area"], open: showMap},
-    ...(notebookAvailable ? [{label: "Carnet", name: "Carnet de service", icon: "book", screens: ["carnet", "carnet-knowledge"], open: () => showNotebook()}] : []),
+    ...(notebookAvailable ? [{label: "Carnet", name: "Carnet de service", icon: "book", screens: ["carnet"], open: () => showNotebook()}] : []),
     {label: "Fiches", name: "Fiches réflexes", icon: "review", screens: ["reflexes", "reflex"], open: showReflexes},
   ];
   for (const destination of mobileDestinations) {
@@ -1757,18 +1757,8 @@
   function showNotebook(reveal) {
     const tiles = Array.from(stampCases.values(), (entry) => ({entry, earned: !!stampState(entry.id)}));
     const earned = tiles.filter((tile) => tile.earned).length;
-    const knowledge = fixed(() => {
-      const control = button("", "secondary carnet-tile", showTestKnowledge);
-      control.dataset.quizFocus = "notebook-test";
-      const copy = element("span", "carnet-copy");
-      copy.append(element("strong", "", "test"), element("small", "", "Connaissances"));
-      control.append(icon("book"), copy, icon("arrow-right", "carnet-arrow"));
-      return control;
-    });
-    knowledge.key = "notebook-test";
     const blocks = [
       fixed(() => element("p", "carnet-progress", earned + " / " + tiles.length + " tampons")),
-      knowledge,
       fixed(() => element("p", "carnet-instructions",
         "Ouvrez une carte du carnet et réussissez sa situation pour obtenir le tampon.")),
     ];
@@ -1794,17 +1784,6 @@
 
   function notebookBack(id) {
     return {label: "Retour au carnet", action: () => showNotebook(id)};
-  }
-
-  function showTestKnowledge() {
-    const paragraphs = [
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-    ];
-    showScreen({name: "carnet-knowledge", title: "test", context: "Connaissances", icon: "book",
-      back: notebookBack("notebook-test"),
-      blocks: paragraphs.map((text) => readable(text, (part) => element("p", "card quiz-readable", part)))});
   }
 
   function playForStamp(entry) {
