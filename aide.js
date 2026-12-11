@@ -123,11 +123,11 @@
     ]],
     reviewFeedback: ["Terminer votre révision", [
       "Lisez le retour sur votre réponse.",
-      "Touchez Terminer la révision pour enregistrer son résultat et retrouver la date de la prochaine situation.",
+      "Touchez Terminer la révision pour enregistrer votre résultat. Retrouvez la prochaine date ou le bilan du cycle dans Vos missions.",
     ]],
     spaced: ["Retravailler un réflexe", [
       "Lisez la nouvelle situation, choisissez une réponse, puis touchez Valider.",
-      "Après le retour, Terminer la révision enregistre votre résultat. La date de la prochaine situation s’affiche dans Vos missions.",
+      "Après le retour, Terminer la révision enregistre votre résultat. Retrouvez la prochaine date ou le bilan du cycle dans Vos missions.",
     ]],
   };
 
