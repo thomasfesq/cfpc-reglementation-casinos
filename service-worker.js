@@ -2,7 +2,7 @@
 
 const scope = self.registration.scope;
 const cachePrefix = "cfpc-quiz:" + scope + ":";
-const cacheName = cachePrefix + "3744337c4c13236c";
+const cacheName = cachePrefix + "ff1d78003c4e5f4a";
 
 // Each install verifies the exact bytes of the whole version before activation.
 const assets = {
@@ -24,7 +24,7 @@ const assets = {
   "experience.css?v=ebf142ebf452": "sha256-6/FC6/RS2hd4vhyTKK9x+vZ3FKaRvhFUpiov9zbz0rE=",
   "experience.js?v=c9d0be609b79": "sha256-ydC+YJt507Fb3WKFZoV1OnlJ1Xwd8GiJycnYPpp5jWU=",
   "histoires.js?v=a52646a95c1b": "sha256-pSZGqVwbkOLxh6Y1UEDBTQtBgJ9xgt3CMoPBQ0qa0cA=",
-  "index.html": "sha256-+STgsbxbKQfyp5sZCSCNfwkhYDHVTSxOb4p4H+xP1ks=",
+  "index.html": "sha256-NZ7H6lVoaGKIlPcUc+adx3x8U5FdvGyUHVBFXXle0qY=",
   "installation.js?v=fd0d5cb59c65": "sha256-/Q1ctZxlDVs66HjEVNoyd9sx4GPxoX99Qqb9ZptTiAY=",
   "jeu.css?v=1aaaba0b2c5d": "sha256-Gqq6Cyxd4m9qCalBGlABtmz/o85nKacqnXab4k94feM=",
   "manifest.webmanifest": "sha256-9vdtJ0uShf4J5tHizu8495bxrFer/ryNT9X/tGxmzbk=",
@@ -32,10 +32,13 @@ const assets = {
   "parcours.css?v=d037b6d45264": "sha256-0De21FJkn2ykhi5KfDM4KLZ3F9/JXGtwrC29ko2HA68=",
   "pictos.js?v=cb01fc64d5a5": "sha256-ywH8ZNWlYIRHomodRdeLX0mWaGvC3OpnZreMxAB0mFo=",
   "questions.js?v=2816850df785": "sha256-KBaFDfeFXB0giXlwH5PgaXkeRionW4LzxJ1OYR2X8P4=",
-  "quiz-jeu.js?v=24161fc79615": "sha256-JBYfx5YVcCzmGIFpT0KOXfY592wR5Avld+hPU8R24RA=",
+  "quiz-jeu.js?v=f47d1f6dea9c": "sha256-9H0fbeqcFNK/SFAQfe0AY4mvc8euLSXAm10Z2ukAyME=",
   "styles.css?v=95cb76a0b49e": "sha256-lct2oLSevG6fhivJ+f7dkHD8XV4xBYiNd4Q8p/NFQcs=",
   "terrain.js?v=f3f33cabd76c": "sha256-8/M8q9dsLELyyTLALWyg802LBnbKzHj1vIeiOA71lrM=",
-  "mobile.css?v=ccf1082e2294": "sha256-zPEILiKUc5BKfy3FG1UVQATe1iT8r2fjtdvE9GmFMk0="
+  "mobile.css?v=ccf1082e2294": "sha256-zPEILiKUc5BKfy3FG1UVQATe1iT8r2fjtdvE9GmFMk0=",
+  "pilote.css?v=e461cf8bc1ee": "sha256-5GHPi8Huib0XgmJAgd1Oxde2DwPI9Wz385mbr3x5Wtc=",
+  "pilote-cas.js?v=7e3a9f9e7c98": "sha256-fjqfnnyYDHMFNb/wZd0VkO1n4VNyFtqIzc1AtSCVft0=",
+  "pilote.js?v=014dedb70c35": "sha256-AU3ttww1IPE0M6Jxvmjfmkrploa2jbhO7c23BV47AgI="
 };
 const urls = new Map(Object.entries(assets).map(([path, integrity]) =>
   [new URL(path, scope).href, integrity]));

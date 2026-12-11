@@ -8,8 +8,10 @@
   const informationButton = document.querySelector("#infos-application");
   const information = document.querySelector("#informations-application");
   const storagePath = location.pathname.replace(/(?:index\.html)?$/, "");
-  const storageKey = "cfpc-reglementation:v1:" + storagePath;
-  const stampPrefix = "cfpc-carnet:v1:" + storagePath + ":";
+  const pilot = new URLSearchParams(location.search).get("profil") === "pilote";
+  const profileStoragePath = storagePath + (pilot ? "profil-pilote/" : "");
+  const storageKey = "cfpc-reglementation:v1:" + profileStoragePath;
+  const stampPrefix = "cfpc-carnet:v1:" + profileStoragePath + ":";
   const questions = catalogue(window.CFPC_QUESTIONS);
 
   function element(tag, cssClass, text) {
@@ -522,6 +524,7 @@
   }
 
   function showScreen(config, withFocus = true) {
+    document.documentElement.classList.remove("quiz-pilot");
     const activeTab = mobileDestinations.findIndex(({screens}) => screens.includes(config.name));
     mobileNavigation.hidden = activeTab < 0;
     for (const [index, control] of Array.from(mobileNavigation.children).entries()) {
@@ -735,14 +738,28 @@
     action();
   }
 
+  function showPilot(withFocus = true) {
+    if (!pilot || !window.CFPC_PILOT) return showHome(withFocus);
+    if (location.hash !== "#missions-pilote") history.pushState(null, "", "#missions-pilote");
+    currentScreen = undefined;
+    mobileNavigation.hidden = true;
+    document.documentElement.classList.remove("quiz-home", "quiz-decision", "quiz-compact-fallback",
+      "quiz-feedback-actions-sticky");
+    document.documentElement.classList.add("quiz-pilot");
+    window.CFPC_PILOT.mount(main, showHome, withFocus);
+  }
+
   function showHome(withFocus = true) {
-    if (["#themes", "#carte", "#reprendre"].includes(location.hash)) {
+    if (["#themes", "#carte", "#reprendre", "#missions-pilote"].includes(location.hash)) {
       history.replaceState(null, "", location.pathname + location.search);
     }
 
     const play = attempt
       ? iconButton("Reprendre le service", "primary", "arrow-right", resumeService)
       : iconButton("Commencer le service", "primary", "arrow-right", start);
+    const pilotEntry = pilot && window.CFPC_PILOT && iconButton(window.CFPC_PILOT.label(), "primary",
+      "arrow-right", () => showPilot());
+    if (pilotEntry) play.classList.replace("primary", "secondary");
     const browse = iconButton("Explorer la salle", "secondary mobile-tab-duplicate", "book", showMap);
     const mini = iconButton("Mini-jeux", "secondary atelier-entry app-shortcut", "trophy", showMiniGames);
     const carnet = iconButton("Carnet de service", "secondary carnet-entry mobile-tab-duplicate", "book", () => showNotebook());
@@ -767,7 +784,7 @@
         heading.tabIndex = -1;
         heading.append("Réglementation ", element("span", "hero-subject", "des jeux en casino"));
         const lead = element("div", "hero-lead");
-        lead.append(element("p", "eyebrow", "Prise de service"), heading);
+        lead.append(element("p", "eyebrow", pilot ? "Profil pilote" : "Prise de service"), heading);
         return lead;
       }),
       readable("Explorez le casino et prenez les bonnes décisions pour résoudre l’enquête finale.",
@@ -791,7 +808,7 @@
     }
     showScreen({
       name: "home", blocks, pageClass: "hero-copy",
-      actions: [play, ...(notebookAvailable ? [carnet] : []), install, ...(atelier ? [mini] : []), quick, browse, reflex],
+      actions: [...(pilotEntry ? [pilotEntry] : []), play, ...(notebookAvailable ? [carnet] : []), install, ...(atelier ? [mini] : []), quick, browse, reflex],
       decorate(stage) {
         const picture = element("div", "hero-visual");
         const photo = element("img", "hero-photo");
@@ -2223,7 +2240,8 @@
   document.querySelector(".skip-link").addEventListener("click", (event) => fromFragment(event, () => focusOn(main)));
   document.querySelector(".brand").addEventListener("click", (event) => fromFragment(event, () => showHome()));
   function followShortcut(initial = false) {
-    if (location.hash === "#themes") showThemes(undefined, false);
+    if (location.hash === "#missions-pilote" && pilot) showPilot(!initial);
+    else if (location.hash === "#themes") showThemes(undefined, false);
     else if (location.hash === "#carte") showMap();
     else if (location.hash === "#reprendre") {
       if (attempt) resumeService();
