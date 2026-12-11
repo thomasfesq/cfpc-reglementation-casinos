@@ -2,7 +2,7 @@
 
 const scope = self.registration.scope;
 const cachePrefix = "cfpc-quiz:" + scope + ":";
-const cacheName = cachePrefix + "11a4674100ae4c8d";
+const cacheName = cachePrefix + "840b34593682b1be";
 
 // Each install verifies the exact bytes of the whole version before activation.
 const assets = {
@@ -20,11 +20,11 @@ const assets = {
   "atelier-cas.js?v=673f8f1ea473": "sha256-Zz+PHqRzhEhFEYYUFTek5eG3Ts5qhrKt5DTun1M3mWI=",
   "atelier.css?v=3d701f1d4dab": "sha256-PXAfHU2ruq/atng1QipfQ0PjrCz5XMh5P/T+89idXSY=",
   "carnet-cas.js?v=7d90af204936": "sha256-fZCvIEk2vzvYpBMCAjgqBfT+JgZYe+GoPoFD4ApbIvQ=",
-  "carnet.css?v=c74860e0a6de": "sha256-x0hg4KbedOJhAnFhR6fIC/1EVppAucBtbIR9nnYq+L0=",
+  "carnet.css?v=288e9a05fea7": "sha256-KI6aBf6nFXy394BjRaiNGTgWjNMDgdJdDhd7u0gvX/U=",
   "experience.css?v=ebf142ebf452": "sha256-6/FC6/RS2hd4vhyTKK9x+vZ3FKaRvhFUpiov9zbz0rE=",
   "experience.js?v=c9d0be609b79": "sha256-ydC+YJt507Fb3WKFZoV1OnlJ1Xwd8GiJycnYPpp5jWU=",
   "histoires.js?v=a52646a95c1b": "sha256-pSZGqVwbkOLxh6Y1UEDBTQtBgJ9xgt3CMoPBQ0qa0cA=",
-  "index.html": "sha256-H8E/IxOP5xGMgljGD/zt3Kn8nEPaaMTT2SlvUvCRq5E=",
+  "index.html": "sha256-ZQEYulJTN6OP5NKU+0B3oPWGGSF+2K9CwRPzEStCvQE=",
   "installation.js?v=ce0505be49cc": "sha256-zgUFvknMSg+6AuCvwGV2oxW2/D5GNKMNhwX63J1+wbc=",
   "jeu.css?v=1aaaba0b2c5d": "sha256-Gqq6Cyxd4m9qCalBGlABtmz/o85nKacqnXab4k94feM=",
   "manifest.webmanifest": "sha256-9vdtJ0uShf4J5tHizu8495bxrFer/ryNT9X/tGxmzbk=",

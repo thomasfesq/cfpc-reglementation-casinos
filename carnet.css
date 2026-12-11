@@ -1,6 +1,6 @@
 @charset "utf-8";
 
-.quiz-screen:is(.quiz-screen--carnet, .quiz-screen--stamp-detail) {
+.quiz-screen:is(.quiz-screen--carnet, .quiz-screen--stamp-detail, .quiz-screen--carnet-knowledge) {
   --carnet-ink: #793629;
   --carnet-wash: #f3dfcc;
   --carnet-rule: #ab7f5d;
@@ -126,6 +126,9 @@
 }
 
 .quiz-screen--stamp-detail .quiz-page > * + * { margin-block-start: var(--carnet-gap); }
+
+.quiz-screen--carnet-knowledge .quiz-page > .card { color: var(--game-ink); }
+.quiz-screen--carnet-knowledge .quiz-page > .card + .card { margin-block-start: var(--carnet-gap); }
 
 .quiz-screen--stamp-detail .quiz-page > :is(.carnet-award, .carnet-detail, .source-link) {
   border: 1px solid var(--paper-line);
