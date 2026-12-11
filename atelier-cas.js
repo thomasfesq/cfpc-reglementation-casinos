@@ -1,7 +1,7 @@
 window.CFPC_ATELIER = {
   bureau: {
-    intro: "À la caisse, vous relisez le bon d’un jackpot qui dépasse la limite de paiement automatique. Quel champ faut-il vérifier ?",
-    reference: "Extrait fictif du bon de paiement",
+    intro: "Vous contrôlez le bon d’un jackpot payé en caisse. Repérez le champ manquant, puis touchez Vérifier le champ.",
+    reference: "Caisse · Machines à sous",
     fields: [
       { label: "N° casino de la machine", value: "042" },
       { label: "Date et heure", value: "14 novembre · 21 h 40" },
@@ -12,13 +12,13 @@ window.CFPC_ATELIER = {
     issue: 4,
     feedback: {
       correct: "Le caissier a signé. Il manque la signature du membre du comité de direction.",
-      incorrect: "Ce champ est renseigné. Vérifiez les deux signatures.",
+      incorrect: "Ce champ est complet. Cherchez ce qui manque sur le bon.",
     },
     decision: {
       question: "Le membre du comité a contrôlé le paiement. Que faites-vous avant de clôturer le dossier ?",
       options: [
         "Classer le dossier avec la signature du caissier.",
-        "Vérifier le registre et demander la signature du membre du comité sur les pièces concernées.",
+        "Vérifier le registre et demander la signature du membre du comité sur le bon et le registre.",
         "Demander au joueur de signer le bon.",
       ],
       answer: 1,

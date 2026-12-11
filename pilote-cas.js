@@ -1,5 +1,5 @@
 window.CFPC_PILOT_DATA = {
-  "intro": "Vous avez repris la table à 21 h 50. Préparez une transmission qui distingue les faits des hypothèses. Le bureau de contrôle examinera votre dossier. Situation fictive.",
+  "intro": "Vous avez repris la table à 21 h 50. Préparez une transmission qui distingue les faits des hypothèses. Le bureau de contrôle examinera votre dossier.",
   "documents": [
     {
       "title": "Fiche de paiement – table 4",
@@ -11,7 +11,7 @@ window.CFPC_PILOT_DATA = {
     },
     {
       "title": "Fiche de transmission – mode d'emploi",
-      "text": "Document d'exercice. « Faits constatés » : ce que vous avez vu, lu, compté ou entendu, avec l'heure et la source ; une déclaration se cite telle quelle. « Hypothèses » : les explications possibles, présentées comme telles, avec leur origine. « À clarifier » : ce qui diverge ou reste ouvert. Ne modifiez aucune pièce déjà remplie. L'examen et la décision reviennent au bureau de contrôle."
+      "text": "« Faits constatés » : ce que vous avez vu, lu, compté ou entendu, avec l'heure et la source ; une déclaration se cite telle quelle. « Hypothèses » : les explications possibles, présentées comme telles, avec leur origine. « À clarifier » : ce qui diverge ou reste ouvert. Ne modifiez aucune pièce déjà remplie. L'examen et la décision reviennent au bureau de contrôle."
     }
   ],
   "scenes": {
@@ -122,7 +122,7 @@ window.CFPC_PILOT_DATA = {
     }
   },
   "observation": {
-    "intro": "Cette scène représente la salle au moment du décompte, à 21 h 55. Examinez les quatre repères puis cochez uniquement ceux qui apportent un fait lié au paiement.",
+    "intro": "Cette scène représente la salle au moment du décompte, à 21 h 55. Examinez les quatre repères puis cochez ceux qui établissent un fait lié au paiement ou indiquent une source à vérifier.",
     "elements": [
       {
         "label": "Entrée",

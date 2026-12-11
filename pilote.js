@@ -203,7 +203,7 @@
   }
 
   function home() {
-    heading("Vos missions", "Des situations courtes à jouer au fil de votre prise de service.");
+    heading("Vos missions", "Choisissez une mission, puis retrouvez ici les réflexes à revoir.");
     const current = currentScene();
     const inProgress = state.story.length > 0 && (current.scene || state.revealed);
     const draft = state.draft !== null || inProgress;
@@ -234,17 +234,16 @@
       });
     const review = state.review;
     if (!review) {
-      card("Relève express", "Une situation différente sera proposée après une décision à revoir.");
+      card("Révisions programmées", "Une situation différente sera proposée après une décision à revoir.");
     } else if (review.index >= reviewDays.length) {
-      card("Relève express", review.hits >= 2 ? "Réflexe consolidé lors de plusieurs relèves."
-        : "Cycle terminé. Vous pouvez rejouer la mission pour retravailler le réflexe.");
+      card("Révisions programmées", review.hits + " / " + reviewDays.length + " révisions réussies.");
     } else if (review.feedback !== null || review.due <= Date.now()) {
-      card("Relève express", "Votre situation de révision est prête · environ 2 min", "Ouvrir la relève", () => go("review"));
+      card("Révisions programmées", "Votre révision est disponible · environ 2 min", "Ouvrir la révision", () => go("review"));
     } else {
       const next = new Intl.DateTimeFormat("fr-FR", {dateStyle: "long", timeStyle: "short"}).format(review.due);
-      card("Relève express", "Prochaine situation : " + next + ".");
+      card("Révisions programmées", "Prochaine situation : " + next + ".");
     }
-    const switchProfile = node("a", "pilot-standard-link", "Ouvrir le profil habituel");
+    const switchProfile = node("a", "pilot-standard-link", "Ouvrir le parcours principal");
     switchProfile.href = location.pathname;
     content.append(switchProfile);
   }
@@ -281,7 +280,7 @@
       }
       content.append(decisions);
       if (state.review && state.review.index < reviewDays.length) {
-        content.append(node("p", "pilot-lead", "Votre prochaine relève apparaît dans Vos missions."));
+        content.append(node("p", "pilot-lead", "Votre prochaine révision apparaît dans Vos missions."));
       }
       actions.append(button("Rejouer la mission", "primary", () => {
         state.story = [];
@@ -387,7 +386,7 @@
     if (current.feedback !== null) {
       const choice = question.choices[current.feedback];
       heading(choice.correct ? "Réflexe retrouvé" : "Réflexe à retravailler", choice.why);
-      actions.append(button("Terminer la relève", "primary", () => {
+      actions.append(button("Terminer la révision", "primary", () => {
         const delay = reviewDays[current.index + 1] - reviewDays[current.index];
         current.hits += Number(choice.correct);
         current.index += 1;
@@ -398,7 +397,7 @@
       }));
       return;
     }
-    heading("Relève express", "Situation " + (current.index + 1) + " sur " + reviewDays.length);
+    heading("Révision programmée", "Révision " + (current.index + 1) + " sur " + reviewDays.length);
     choices(question.question, question.choices, state.reviewDraft, (index) => { state.reviewDraft = index; }, () => {
       current.feedback = state.reviewDraft;
       saveScreen();
@@ -406,6 +405,7 @@
   }
 
   function render(focus = true) {
+    window.CFPC_HELP?.set({home: "extra", story: "story", observation: "round", review: "spaced"}[view]);
     content.replaceChildren();
     actions.replaceChildren();
     ({home, story, observation, review})[view]();
@@ -414,18 +414,13 @@
   }
 
   window.CFPC_PILOT = {
-    label() {
-      const {scene} = currentScene();
-      return state.draft !== null || (state.story.length > 0 && (scene || state.revealed)) ?
-        "Reprendre la mission pilote" : "Missions du profil pilote";
-    },
     mount(container, goBack, focus) {
       if (!persistenceFailed) state = read();
       intended = structuredClone(state);
       view = "home";
       const shell = node("section", "pilot-shell");
       const nav = node("div", "pilot-nav");
-      const back = button("← Accueil CFPC", "text", goBack);
+      const back = button("← Accueil des missions", "text", goBack);
       const menu = button("Vos missions", "text", () => go("home"));
       nav.append(back, menu);
       content = node("div", "pilot-content");

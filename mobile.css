@@ -5,6 +5,27 @@
   --app-safe-right: env(safe-area-inset-right, 0px);
 }
 body { padding-inline: var(--app-safe-left) var(--app-safe-right); }
+.header .aide-ecran {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  margin-inline-start: auto;
+  padding-inline: .65rem;
+  border: 1px solid var(--felt-line);
+  border-radius: .65rem;
+  background: var(--felt-raised);
+  color: var(--paper);
+  font-size: .86rem;
+}
+.header .aide-ecran + .application-info { margin-inline-start: 0; }
+dialog.aide-parcours {
+  max-block-size: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - .5rem);
+  overflow-y: auto;
+}
+.aide-parcours .application-sheet-header { display: flex; justify-content: space-between; align-items: start; gap: .65rem; }
+.aide-parcours .button { min-block-size: 44px; }
+#aide-etapes { margin-block: .85rem 0; padding-inline-start: 1.35rem; }
+#aide-etapes li { padding-inline-start: .2rem; }
+#aide-etapes li + li { margin-block-start: .55rem; }
 .header { padding-block-start: env(safe-area-inset-top, 0px); }
 .skip-link:focus { inset-inline-start: calc(1rem + var(--app-safe-left)); }
 

@@ -43,7 +43,7 @@
       if (check !== generation || activeWorker() !== current) return;
       if (ready === true) showOfflineStatus("Prêt pour le hors connexion");
       else if (registration?.installing || registration?.waiting) showOfflineStatus(preparing);
-      else showOfflineStatus(ready === false ? unavailable : "Mode hors connexion à vérifier");
+      else showOfflineStatus(ready === false ? unavailable : "Rouvrez CFPC en ligne pour préparer le mode hors connexion.");
     }
 
     const deadline = setTimeout(finish, 3500);

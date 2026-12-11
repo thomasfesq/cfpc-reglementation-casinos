@@ -71,8 +71,8 @@
   const experience = questions && missions && window.CFPC_EXPERIENCE?.create(questions, window.CFPC_STORIES, missions);
   if (!experience || !terrain) {
     const header = element("div", "quiz-screen-head");
-    header.append(element("h1", "screen-title", "Quiz indisponible"),
-      element("p", "", "Les ressources du parcours n’ont pas pu être chargées."));
+    header.append(element("h1", "screen-title", "Formation indisponible"),
+      element("p", "", "Rechargez l’application avec une connexion pour accéder aux situations."));
     storageStatus.textContent = "";
     main.replaceChildren(header);
     return;
@@ -93,9 +93,19 @@
   const notebookAvailable = stampCases.size === experience.areas.size;
   const sessionStamps = new Set();
 
-  const revision = questions.map(({id, theme, question, options, answer, explanation, article, url}) =>
-    [id, theme, question, options, answer, explanation, article, url]);
-  const revisionKey = JSON.stringify(revision);
+  function questionnaireKey(cases) {
+    return JSON.stringify(cases.map(({id, theme, question, options, answer, explanation, article, url}) =>
+      [id, theme, question, options, answer, explanation, article, url]));
+  }
+
+  const revisionKey = questionnaireKey(questions);
+  // These two copy edits preserve the IDs, choices and scoring. Keep the saved
+  // signature readable by tabs still running the preceding app version.
+  const previousCopy = {
+    "reg-controle-inventaire": {question: "Lors d’un audit, quelle tenue de l’inventaire technique des machines satisfait à l’article 68-29 ?"},
+    "reg-protection-portee": {explanation: "L’interdiction volontaire nationale s’applique à tous les casinos et clubs de jeux physiques en France. Elle couvre aussi certaines offres de jeux en ligne. La démarche se fait auprès de l’ANJ."},
+  };
+  const previousRevisionKey = questionnaireKey(questions.map((question) => ({...question, ...previousCopy[question.id]})));
   const topicTotals = tally();
   let saved = true;
   let updatedCatalogue = false;
@@ -135,7 +145,7 @@
     try {
       const record = JSON.parse(raw);
       if (!record || typeof record !== "object") return null;
-      if (record.revision !== revisionKey) {
+      if (record.revision !== revisionKey && record.revision !== previousRevisionKey) {
         updatedCatalogue = true;
         return null;
       }
@@ -186,7 +196,7 @@
 
       restoredFromAnotherWindow = false;
       try {
-        const record = JSON.stringify({revision: revisionKey, attempt, express, lastMisses});
+        const record = JSON.stringify({revision: previousRevisionKey, attempt, express, lastMisses});
         localStorage.setItem(storageKey, record);
         storedRecord = record;
         saved = true;
@@ -492,7 +502,7 @@
     const bar = element("progress", "progress");
     bar.max = total;
     bar.value = value;
-    bar.setAttribute("aria-label", "Progression dans le quiz");
+    bar.setAttribute("aria-label", "Progression du service");
     const chips = element("div", "chip-list");
     chips.setAttribute("aria-hidden", "true");
     for (let index = 0; index < Math.min(total, 12); index += 1) {
@@ -523,7 +533,20 @@
     mobileNavigation.append(control);
   }
 
+  const screenHelp = {
+    home: "home", map: "map", area: "map", briefing: "briefing", question: "decision",
+    feedback: "feedback", reaction: "feedback", "quick-question": "quick", "quick-reaction": "feedback",
+    "quick-correction": "feedback", "activity-feedback": "feedback",
+    "mini-reaction": "feedback", "mini-correction": "feedback", review: "feedback",
+    "mini-hub": "games", "mini-document": "document", "mini-decision": "direct",
+    "mini-chronology": "timeline", timeline: "timeline", dossier: "dossier", clue: "dossier",
+    carnet: "notebook", "stamp-detail": "notebook", reflexes: "reference", reflex: "reference",
+    themes: "reference", sources: "reference", summary: "summary", "summary-topics": "summary",
+  };
+
   function showScreen(config, withFocus = true) {
+    const topic = screenHelp[config.name] || (config.submit ? "decision" : "feedback");
+    window.CFPC_HELP?.set(topic);
     document.documentElement.classList.remove("quiz-pilot");
     const activeTab = mobileDestinations.findIndex(({screens}) => screens.includes(config.name));
     mobileNavigation.hidden = activeTab < 0;
@@ -729,7 +752,7 @@
   }
 
   function homeAction() {
-    return {label: "Accueil du quiz", action: () => showHome()};
+    return {label: "Accueil de la formation", action: () => showHome()};
   }
 
   function fromFragment(event, action) {
@@ -755,9 +778,10 @@
     }
 
     const play = attempt
-      ? iconButton("Reprendre le service", "primary", "arrow-right", resumeService)
+      ? iconButton(attempt.phase === "complete" && !attempt.journey.active ? "Voir le bilan du service" : "Reprendre le service",
+        "primary", "arrow-right", resumeService)
       : iconButton("Commencer le service", "primary", "arrow-right", start);
-    const pilotEntry = pilot && window.CFPC_PILOT && iconButton(window.CFPC_PILOT.label(), "primary",
+    const pilotEntry = pilot && window.CFPC_PILOT && iconButton("Vos missions", "primary",
       "arrow-right", () => showPilot());
     if (pilotEntry) play.classList.replace("primary", "secondary");
     const browse = iconButton("Explorer la salle", "secondary mobile-tab-duplicate", "book", showMap);
@@ -784,10 +808,10 @@
         heading.tabIndex = -1;
         heading.append("Réglementation ", element("span", "hero-subject", "des jeux en casino"));
         const lead = element("div", "hero-lead");
-        lead.append(element("p", "eyebrow", pilot ? "Profil pilote" : "Prise de service"), heading);
+        lead.append(element("p", "eyebrow", pilot ? "Missions en salle" : "Prise de service"), heading);
         return lead;
       }),
-      readable("Explorez le casino et prenez les bonnes décisions pour résoudre l’enquête finale.",
+      readable("Prenez vos décisions dans 12 situations de casino, puis résolvez l’enquête finale.",
         (text) => element("p", "hero-intro quiz-readable", text)),
       fixed(() => stats([
         ["Questions", questions.length],
@@ -803,7 +827,7 @@
       return meter;
     }));
     if (updatedCatalogue) {
-      blocks.push(readable("Le questionnaire a changé. Commencez une nouvelle session pour répondre à sa version actuelle.",
+      blocks.push(readable("Le service a été mis à jour. Sélectionnez Commencer le service pour ouvrir les nouvelles situations.",
         (text) => element("p", "notice quiz-readable", text)));
     }
     showScreen({
@@ -881,8 +905,8 @@
   const caseTitles = [
     "Une visite accompagnée", "Le badge du prestataire", "Le jeton après l’annonce",
     "Le zéro à la roulette", "Les cartes avant l’ouverture", "Le tirage du croupier",
-    "La machine de réserve", "Les signatures du bon", "Le registre de l’audit",
-    "La demande de l’inspecteur", "Trois ans après", "La portée de l’interdiction",
+    "La machine de réserve", "Les signatures du bon", "La fiche de chaque machine",
+    "Une demande de la police judiciaire", "Trois ans après", "La portée de l’interdiction",
   ];
 
   function mapAction() {
@@ -939,7 +963,7 @@
       const copy = element("span", "map-copy");
       copy.append(element("strong", "", label), element("span", "", subtitle));
       const mark = element("span", "map-status", {
-        new: "À découvrir", playing: "En cours", review: "À revoir", mastered: "Maîtrisé",
+        new: "À découvrir", playing: "En cours", review: "À revoir", mastered: "Réussi",
       }[status]);
       tile.append(sceneArt(art, "map-thumb"), copy, mark);
       if (progress) {
@@ -999,7 +1023,7 @@
         pin.addEventListener("click", () => showArea(theme));
         plan.append(pin);
       }
-      hero.append(plan, element("p", "journey-hero-copy", "Choisissez un espace pour ouvrir ses situations."));
+      hero.append(plan, element("p", "journey-hero-copy", "Touchez un repère de la carte ou choisissez un espace dans la liste."));
       item.append(hero);
       return item;
     });
@@ -1113,8 +1137,8 @@
         marks.append(mark);
       }
       const progress = element("div", "clue-progress");
-      progress.append(marks, element("span", "", seenCount + " / " + experience.clues.length + " indices lus"));
-      item.append(element("p", "", "Deux situations ont marqué la prise de service. Consultez les trois indices, reconstituez l’ordre des événements, puis consignez vos décisions."), progress);
+      progress.append(marks, element("span", "", seenCount + " / " + experience.clues.length + " indices consultés"));
+      item.append(element("p", "", "Ouvrez les trois indices, remettez les événements dans l’ordre, puis prenez deux décisions, à l’entrée et à la table."), progress);
       return item;
     });
     const clues = experience.clues.map(({title, source}, index) => {
@@ -1194,7 +1218,7 @@
     }));
     const blocks = [...evidence, fixed(() => {
       const intro = element("li", "timeline-info");
-      intro.append(element("p", "", "Touchez les trois cartes, du premier au dernier événement. Retouchez une carte choisie pour la replacer."));
+      intro.append(element("p", "", "Touchez les trois cartes dans l’ordre des événements, puis vérifiez l’ordre."));
       return intro;
     })];
     const available = missions.displayOrder.filter((id) => !timeline.order.includes(id));
@@ -1286,7 +1310,7 @@
   function showMiniGames() {
     const games = [
       ["Le bureau de contrôle", "Inspectez un bon de paiement et décidez quoi faire.", "book", startBureau],
-      ["Une seconde de trop", "Reconstituez une mise litigieuse à la roulette.", "Roulette française", startMiniTimeline],
+      ["Une seconde de trop", "Remettez les faits dans l’ordre, puis décidez si la mise compte.", "Roulette française", startMiniTimeline],
       ["Le tri de l’accueil", "Traitez trois demandes à l’entrée de la salle.", "Admission en salle", startTriage],
       ["La relève express", "Jouez trois situations et révisez vos réflexes.", "chip", () => openExpress(true)],
     ];
@@ -1427,7 +1451,7 @@
         const card = element("section", "atelier-verdict");
         card.dataset.correct = String(correct[index]);
         if (!continued) card.append(element("h2", "section-title", caseTitle),
-          element("strong", "", correct[index] ? "Réflexe acquis" : "À retravailler"));
+          element("strong", "", correct[index] ? "Réponse correcte" : "À retravailler"));
         card.append(element("p", "quiz-readable", text));
         return card;
       })));
@@ -1468,7 +1492,7 @@
     ];
     renderTimeline({timeline, name: "mini-chronology", title, back: miniBack(), commit, witnesses,
       finishLabel: "Trancher sur la mise", finish() {
-        miniDecision(title, "Décision à la roulette", "Le jeton posé après l’annonce participe-t-il au coup ?",
+        miniDecision(title, "Décision à la roulette", "Comment traiter le jeton posé après l’annonce ?",
           question.options, (choice) => miniReaction({title, context: "Réaction à la table", refId,
             speaker: reaction.speaker, line: reaction.standard[choice], next: () => miniCorrection({...question,
               title, context: "Correction", refId, choice, reflex: "Repérez ce qui était déjà sur le tableau à l’annonce.",
@@ -1651,7 +1675,7 @@
     }), ...scores.map(({theme, correct, reflex}) => readable(reflex, (text, continued) => {
       const card = element("section", "card mastery-card quick-summary");
       if (!continued) card.append(element("h2", "section-title", theme),
-        element("p", "journey-stamp", correct ? "Réflexe acquis" : "À retravailler"));
+        element("p", "journey-stamp", correct ? "Réponse correcte" : "À retravailler"));
       card.append(element("p", "quiz-readable", text));
       return card;
     }))];
@@ -1679,7 +1703,14 @@
 
   function showReflex(theme) {
     const fiche = terrain.reflexes[theme];
+    const terms = {
+      "Roulette française": "Une chance simple est une mise sur rouge ou noir, pair ou impair, manque ou passe. Une mise en prison reste en jeu sur la même chance simple.",
+      "Black-jack": "Le sabot sert à distribuer les cartes. Ici, les couleurs des jeux désignent les couleurs du dos des cartes.",
+      "Surveillance et contrôle": "La fiche d’inventaire retrace l’historique individuel d’une machine. Le registre de contrôle technique consigne notamment son retrait, son remplacement et son retour.",
+      "Protection des joueurs": "ANJ signifie Autorité nationale des jeux. C’est auprès de cette autorité que se fait la demande d’interdiction volontaire de jeux.",
+    };
     const topics = [["Le geste à retenir", fiche.gesture], ["Le piège fréquent", fiche.pitfall], ["La règle officielle", fiche.rule]];
+    if (terms[theme]) topics.push(["Les mots du métier", terms[theme]]);
     const blocks = topics.map(([heading, copy]) => readable(copy, (text, continued) => {
       const card = element("section", "reflex-card");
       if (!continued) card.append(element("h2", "section-title", heading));
@@ -1726,7 +1757,7 @@
     const blocks = [
       fixed(() => element("p", "carnet-progress", earned + " / " + tiles.length + " tampons")),
       fixed(() => element("p", "carnet-instructions",
-        "Réussissez une situation inédite dans chaque espace pour gagner son tampon.")),
+        "Ouvrez une carte du carnet et réussissez sa situation pour obtenir le tampon.")),
     ];
     for (const {entry, earned} of tiles) {
       const tile = fixed(() => {
@@ -2046,10 +2077,10 @@
     const scores = append(main, "dl");
     append(scores, "dt", "Score du premier passage");
     append(scores, "dd", correct + " sur " + questions.length);
-    append(scores, "dt", "Décisions maîtrisées");
+    append(scores, "dt", "Situations réussies");
     append(scores, "dd", mastered + " sur " + questions.length);
     append(main, "h2", "Situations à retravailler");
-    if (practice.length === 0) append(main, "p", "Toutes les décisions sont maîtrisées.");
+    if (practice.length === 0) append(main, "p", "Toutes les situations ont été réussies.");
     for (const index of practice) {
       const {question, scene} = experience.cases[index];
       const section = append(main, "section");
@@ -2094,9 +2125,9 @@
     const mastered = experience.cases.filter(({index}) => experience.mastered(attempt, index)).length;
     blocks.push(fixed(() => {
       const card = element("section", "card mastery-card");
-      card.append(element("h2", "section-title", "Décisions maîtrisées"),
+      card.append(element("h2", "section-title", "Situations réussies"),
         element("p", "", mastered + " sur " + questions.length +
-          (practice.length ? " · " + numberLabel(practice.length, "situation à retravailler", "situations à retravailler") : " · Toutes les règles ont été appliquées.")));
+          (practice.length ? " · " + numberLabel(practice.length, "situation à retravailler", "situations à retravailler") : " · Toutes les situations ont été réussies.")));
       const controls = element("div", "actions");
       controls.append(button("Résultats par thème", "secondary", showTopicResults));
       if (errors.length) controls.append(button("Revoir les erreurs", "secondary", () => showReview(0)));
@@ -2114,7 +2145,7 @@
       actions.push(iconButton(practice.length > 1 ? "Rejouer deux situations" : "Rejouer une situation",
         "secondary", "review", () => startPractice(practice.slice(0, 2))));
     }
-    actions.push(button("Recommencer", "secondary", (event) => {
+    actions.push(button("Recommencer le service", "secondary", (event) => {
       confirmation.returnValue = "";
       resetTrigger = event.currentTarget;
       confirmation.showModal();
@@ -2130,7 +2161,7 @@
       bar.max = cases.length;
       bar.value = count;
       bar.setAttribute("aria-hidden", "true");
-      item.append(element("span", "", theme), element("strong", "", count + " / " + cases.length + " maîtrisées"), bar);
+      item.append(element("span", "", theme), element("strong", "", count + " / " + cases.length + " réussies"), bar);
       return item;
     }));
     showScreen({
@@ -2151,7 +2182,7 @@
       last ? "trophy" : "arrow-right", last ? showSummary : () => showReview(position + 1)));
     showScreen({
       name: "review", parcours: true, title: "Erreur " + (position + 1) + " sur " + errors.length,
-      context: "Question " + (index + 1) + " du quiz", icon: "review", state: "incorrect",
+      context: "Question " + (index + 1) + " du service", icon: "review", state: "incorrect",
       back: {label: "Retour au bilan", action: showSummary},
       blocks: explanationBlocks(question, attempt.answers[index]), actions,
     });
@@ -2162,7 +2193,7 @@
     const entries = document.querySelector("#modele-credits").content.querySelectorAll("li");
     const blocks = Array.from(entries, (node) => fixed(() => node.cloneNode(true)));
     const back = {
-      label: "Revenir au quiz",
+      label: "Revenir à la formation",
       action() {
         if (!opener) {
           showHome();
@@ -2174,7 +2205,7 @@
       },
     };
     showScreen({
-      name: "credits", title: "Références de conception", back, blocks,
+      name: "credits", title: "Crédits de l’application", back, blocks,
       pageTag: "ul", pageClass: "credit-list",
     });
   }
@@ -2201,7 +2232,7 @@
   informationButton.hidden = false;
   const offlineStatus = document.querySelector("#statut-hors-ligne");
   const informationStatus = [
-    {source: offlineStatus, target: document.querySelector("#infos-hors-ligne"), fallback: "État non vérifié"},
+    {source: offlineStatus, target: document.querySelector("#infos-hors-ligne"), fallback: "Ouvrez CFPC en ligne pour préparer le mode hors connexion."},
     {source: storageStatus, target: document.querySelector("#infos-stockage")},
   ];
   function refreshInformationStatus() {
