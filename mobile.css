@@ -195,8 +195,8 @@ dialog.aide-parcours {
     display: grid;
     grid-column: auto;
     align-content: center;
-    justify-content: start;
-    justify-items: start;
+    justify-content: center;
+    justify-items: center;
     gap: .28rem;
     min-block-size: 3.65rem;
     padding: .5rem .65rem;
@@ -204,7 +204,7 @@ dialog.aide-parcours {
     border-radius: .78rem;
     background: var(--app-raised);
     color: var(--app-ink);
-    text-align: start;
+    text-align: center;
     font-size: max(13px, .8rem);
     line-height: 1.2;
   }
