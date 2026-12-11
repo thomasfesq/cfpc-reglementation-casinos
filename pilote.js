@@ -405,7 +405,13 @@
   }
 
   function render(focus = true) {
-    window.CFPC_HELP?.set({home: "extra", story: "story", observation: "round", review: "spaced"}[view]);
+    const topic = {
+      home: "extra",
+      story: state.revealed ? "missionFeedback" : currentScene().scene ? "story" : "missionResult",
+      observation: state.observationFeedback !== null ? "roundResult" : state.observationChecked ? "roundOrder" : "round",
+      review: state.review?.feedback != null ? "reviewFeedback" : "spaced",
+    }[view];
+    window.CFPC_HELP?.set(topic);
     content.replaceChildren();
     actions.replaceChildren();
     ({home, story, observation, review})[view]();
@@ -420,7 +426,7 @@
       view = "home";
       const shell = node("section", "pilot-shell");
       const nav = node("div", "pilot-nav");
-      const back = button("← Accueil des missions", "text", goBack);
+      const back = button("← Accueil de la formation", "text", goBack);
       const menu = button("Vos missions", "text", () => go("home"));
       nav.append(back, menu);
       content = node("div", "pilot-content");

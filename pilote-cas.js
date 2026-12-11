@@ -122,7 +122,7 @@ window.CFPC_PILOT_DATA = {
     }
   },
   "observation": {
-    "intro": "Cette scène représente la salle au moment du décompte, à 21 h 55. Examinez les quatre repères puis cochez ceux qui établissent un fait lié au paiement ou indiquent une source à vérifier.",
+    "intro": "Cette scène représente la salle au moment du décompte, à 21 h 55. Examinez les quatre repères puis cochez ceux qui établissent un fait lié au paiement ou indiquent une source à vérifier pour ce paiement.",
     "elements": [
       {
         "label": "Entrée",

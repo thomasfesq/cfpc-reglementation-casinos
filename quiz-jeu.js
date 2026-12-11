@@ -70,6 +70,7 @@
   const atelier = window.CFPC_ATELIER;
   const experience = questions && missions && window.CFPC_EXPERIENCE?.create(questions, window.CFPC_STORIES, missions);
   if (!experience || !terrain) {
+    window.CFPC_HELP?.set(null);
     const header = element("div", "quiz-screen-head");
     header.append(element("h1", "screen-title", "Formation indisponible"),
       element("p", "", "Rechargez l’application avec une connexion pour accéder aux situations."));
@@ -100,7 +101,7 @@
 
   const revisionKey = questionnaireKey(questions);
   // These two copy edits preserve the IDs, choices and scoring. Keep the saved
-  // signature readable by tabs still running the preceding app version.
+  // signature of cef89a46 readable by tabs still running the preceding app version.
   const previousCopy = {
     "reg-controle-inventaire": {question: "Lors d’un audit, quelle tenue de l’inventaire technique des machines satisfait à l’article 68-29 ?"},
     "reg-protection-portee": {explanation: "L’interdiction volontaire nationale s’applique à tous les casinos et clubs de jeux physiques en France. Elle couvre aussi certaines offres de jeux en ligne. La démarche se fait auprès de l’ANJ."},
@@ -122,7 +123,7 @@
   function updateStorageStatus() {
     const status = pendingDraftWrites ? "Enregistrement de la réponse…" : restoredFromAnotherWindow
       ? "Progression récupérée depuis une autre fenêtre. Vérifiez votre sélection."
-      : saved ? "Progression enregistrée sur cet appareil" : "Progression conservée pendant cette session";
+      : saved ? "Progression enregistrée dans ce navigateur" : "Progression conservée pendant cette session";
     storageStatus.toggleAttribute("data-session-only", !saved);
     storageStatus.toggleAttribute("data-sync-notice", restoredFromAnotherWindow);
     if (storageStatus.textContent !== status) storageStatus.textContent = status;
@@ -547,7 +548,7 @@
   };
 
   function showScreen(config, withFocus = true) {
-    const topic = config.name === "credits" ? null : screenHelp[config.name] || (config.submit ? "decision" : "feedback");
+    const topic = config.name === "credits" ? null : config.help || screenHelp[config.name] || (config.submit ? "decision" : null);
     window.CFPC_HELP?.set(topic);
     document.documentElement.classList.remove("quiz-pilot");
     const activeTab = mobileDestinations.findIndex(({screens}) => screens.includes(config.name));
@@ -829,11 +830,11 @@
       return meter;
     }));
     if (updatedCatalogue) {
-      blocks.push(readable("Le service a été mis à jour. Sélectionnez Commencer le service pour ouvrir les nouvelles situations.",
+      blocks.push(readable("Les réponses précédentes ne peuvent pas être reprises après cette mise à jour. Sélectionnez Commencer le service pour continuer.",
         (text) => element("p", "notice quiz-readable", text)));
     }
     showScreen({
-      name: "home", blocks, pageClass: "hero-copy",
+      name: "home", help: pilot ? "missionsHome" : "home", blocks, pageClass: "hero-copy",
       actions: [...(pilotEntry ? [pilotEntry] : []), play, ...(notebookAvailable ? [carnet] : []), install, ...(atelier ? [mini] : []), quick, browse, reflex],
       decorate(stage) {
         const picture = element("div", "hero-visual");
@@ -907,8 +908,8 @@
   const caseTitles = [
     "Une visite accompagnée", "Le badge du prestataire", "Le jeton après l’annonce",
     "Le zéro à la roulette", "Les cartes avant l’ouverture", "Le tirage du croupier",
-    "La machine de réserve", "Les signatures du bon", "La fiche de chaque machine",
-    "Une demande de la police judiciaire", "Trois ans après", "La portée de l’interdiction",
+    "La machine de réserve", "Les signatures du bon", "L’inventaire des machines",
+    "Un contrôle en salle", "Trois ans après", "La portée de l’interdiction",
   ];
 
   function mapAction() {
@@ -965,7 +966,7 @@
       const copy = element("span", "map-copy");
       copy.append(element("strong", "", label), element("span", "", subtitle));
       const mark = element("span", "map-status", {
-        new: "À découvrir", playing: "En cours", review: "À revoir", mastered: "Réussi",
+        new: "À découvrir", playing: "En cours", review: "À revoir", mastered: "Réflexe validé",
       }[status]);
       tile.append(sceneArt(art, "map-thumb"), copy, mark);
       if (progress) {
@@ -1220,7 +1221,7 @@
     }));
     const blocks = [...evidence, fixed(() => {
       const intro = element("li", "timeline-info");
-      intro.append(element("p", "", "Touchez les trois cartes dans l’ordre des événements, puis vérifiez l’ordre."));
+      intro.append(element("p", "", "Sélectionnez les cartes dans l’ordre des événements. Touchez une carte choisie pour la retirer."));
       return intro;
     })];
     const available = missions.displayOrder.filter((id) => !timeline.order.includes(id));
@@ -1314,7 +1315,7 @@
       ["Le bureau de contrôle", "Inspectez un bon de paiement et décidez quoi faire.", "book", startBureau],
       ["Une seconde de trop", "Remettez les faits dans l’ordre, puis décidez si la mise compte.", "Roulette française", startMiniTimeline],
       ["Le tri de l’accueil", "Traitez trois demandes à l’entrée de la salle.", "Admission en salle", startTriage],
-      ["La relève express", "Jouez trois situations et révisez vos réflexes.", "chip", () => openExpress(true)],
+      ["La Relève express", "Jouez trois situations et révisez vos réflexes.", "chip", () => openExpress(true)],
     ];
     const blocks = games.map(([name, description, symbol, start]) => fixed(() => {
       const card = button("", "secondary atelier-card", start);
@@ -1706,7 +1707,7 @@
   function showReflex(theme) {
     const fiche = terrain.reflexes[theme];
     const terms = {
-      "Roulette française": "Une chance simple est une mise sur rouge ou noir, pair ou impair, manque ou passe. Une mise en prison reste en jeu sur la même chance simple.",
+      "Roulette française": "Une chance simple est une mise sur rouge ou noir, pair ou impair, manque ou passe. Si la chance simple sort au coup suivant, la mise en prison est rendue sans gain.",
       "Black-jack": "Le sabot sert à distribuer les cartes. Ici, les couleurs des jeux désignent les couleurs du dos des cartes.",
       "Surveillance et contrôle": "La fiche d’inventaire retrace l’historique individuel d’une machine. Le registre de contrôle technique consigne notamment son retrait, son remplacement et son retour.",
       "Protection des joueurs": "ANJ signifie Autorité nationale des jeux. C’est auprès de cette autorité que se fait la demande d’interdiction volontaire de jeux.",
@@ -2079,10 +2080,10 @@
     const scores = append(main, "dl");
     append(scores, "dt", "Score du premier passage");
     append(scores, "dd", correct + " sur " + questions.length);
-    append(scores, "dt", "Situations réussies");
-    append(scores, "dd", mastered + " sur " + questions.length);
+    append(scores, "dt", "Réflexes validés");
+    append(scores, "dd", mastered + " sur " + questions.length + " · entraînement compris");
     append(main, "h2", "Situations à retravailler");
-    if (practice.length === 0) append(main, "p", "Toutes les situations ont été réussies.");
+    if (practice.length === 0) append(main, "p", "Tous les réflexes ont été validés.");
     for (const index of practice) {
       const {question, scene} = experience.cases[index];
       const section = append(main, "section");
@@ -2119,7 +2120,7 @@
       const copy = element("div", "result-copy");
       copy.append(element("h2", "section-title", numberLabel(correct, "bonne réponse", "bonnes réponses") +
         " sur " + questions.length));
-      copy.append(element("p", "", "Score du premier passage."));
+      copy.append(element("p", "", "Score du premier passage. Les réussites en entraînement comptent dans les réflexes validés."));
       card.append(ring, copy);
       return card;
     })];
@@ -2127,9 +2128,9 @@
     const mastered = experience.cases.filter(({index}) => experience.mastered(attempt, index)).length;
     blocks.push(fixed(() => {
       const card = element("section", "card mastery-card");
-      card.append(element("h2", "section-title", "Situations réussies"),
+      card.append(element("h2", "section-title", "Réflexes validés"),
         element("p", "", mastered + " sur " + questions.length +
-          (practice.length ? " · " + numberLabel(practice.length, "situation à retravailler", "situations à retravailler") : " · Toutes les situations ont été réussies.")));
+          (practice.length ? " · " + numberLabel(practice.length, "situation à retravailler", "situations à retravailler") : " · Tous les réflexes sont validés.")));
       const controls = element("div", "actions");
       controls.append(button("Résultats par thème", "secondary", showTopicResults));
       if (errors.length) controls.append(button("Revoir les erreurs", "secondary", () => showReview(0)));
@@ -2163,7 +2164,7 @@
       bar.max = cases.length;
       bar.value = count;
       bar.setAttribute("aria-hidden", "true");
-      item.append(element("span", "", theme), element("strong", "", count + " / " + cases.length + " réussies"), bar);
+      item.append(element("span", "", theme), element("strong", "", count + " / " + cases.length + " validés"), bar);
       return item;
     }));
     showScreen({

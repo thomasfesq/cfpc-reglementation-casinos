@@ -163,7 +163,7 @@ window.CFPC_QUESTIONS = [
       "Elle concerne uniquement les sites de jeux en ligne."
     ],
     "answer": 1,
-    "explanation": "L’interdiction volontaire s’applique à tous les casinos et clubs de jeux en France, ainsi qu’à certaines offres de jeux en ligne. La demande se fait auprès de l’Autorité nationale des jeux (ANJ).",
+    "explanation": "L’interdiction volontaire nationale s’applique à tous les casinos et clubs de jeux physiques en France. Elle couvre aussi certaines offres de jeux en ligne. La démarche se fait auprès de l’Autorité nationale des jeux (ANJ).",
     "article": "ANJ · Périmètre de l’interdiction volontaire",
     "url": "https://interdictiondejeux.anj.fr/demande-interdiction/presentation"
   }

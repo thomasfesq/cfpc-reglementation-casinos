@@ -12,6 +12,10 @@
       "Lisez la scène, choisissez une réponse et validez. Après les 12 situations, le bilan donne accès à l’enquête finale.",
       "Votre progression reste dans ce navigateur. Avant de partir hors connexion, ouvrez CFPC en ligne et attendez le message Prêt pour le hors connexion.",
     ]],
+    missionsHome: ["Choisir un parcours", [
+      "Vos missions ouvre les activités de clôture et de surveillance. Vous y retrouverez aussi vos révisions programmées.",
+      "Commencez ou reprenez le service pour accéder aux 12 situations du parcours de formation.",
+    ]],
     map: ["Choisir une situation", [
       "Ouvrez un espace en touchant un repère de la carte ou son nom dans la liste.",
       "Dans l’espace, choisissez une situation. Vous pouvez quitter une situation et retrouver votre sélection en la rouvrant.",
@@ -35,7 +39,7 @@
     ]],
     feedback: ["Comprendre votre résultat", [
       "Comparez votre choix au bon réflexe. L’explication précise pourquoi il s’applique à cette situation.",
-      "Quand un texte officiel est proposé, son lien s’ouvre dans un autre onglet et nécessite une connexion. Utilisez ensuite le bouton de poursuite pour continuer.",
+      "Quand un texte officiel est proposé, son lien s’ouvre dans un autre onglet et nécessite une connexion. Utilisez l’action proposée en bas de l’écran pour continuer.",
     ]],
     games: ["Choisir un mini-jeu", [
       "Ouvrez une carte pour commencer. Chaque mini-jeu vous donne une consigne adaptée à ce que vous voyez.",
@@ -43,7 +47,7 @@
     ]],
     document: ["Vérifier le bon de paiement", [
       "Lisez le bon. Touchez la ligne qui vous paraît incomplète.",
-      "Touchez Vérifier le champ. Quand vous avez trouvé la ligne manquante, choisissez quoi faire avant de clôturer le dossier.",
+      "Touchez Vérifier le champ. Quand vous avez repéré l’information manquante, choisissez quoi faire avant de clôturer le dossier.",
     ]],
     timeline: ["Remettre les faits dans l’ordre", [
       "Touchez les cartes du premier au dernier événement. Leur numéro indique la place choisie.",
@@ -82,7 +86,7 @@
       "Téléchargez le bilan si vous souhaitez en conserver une copie. Vous pouvez aussi ouvrir l’enquête finale depuis le bilan du service.",
     ]],
     topicResult: ["Comprendre les résultats par thème", [
-      "Chaque ligne indique combien de situations de ce thème ont été réussies.",
+      "Chaque ligne indique combien de réflexes ont été validés, au premier passage ou en entraînement.",
       "Touchez Retour au bilan pour revoir vos erreurs ou choisir un entraînement.",
     ]],
     extra: ["Choisir une mission", [
@@ -93,6 +97,14 @@
       "Consultez les pièces du dossier lorsqu’elles sont proposées. Choisissez une action, puis touchez Valider.",
       "Découvrez la conséquence et ouvrez Pourquoi ? pour l’explication. Continuer ouvre la suite de votre scénario.",
     ]],
+    missionFeedback: ["Lire le retour sur votre décision", [
+      "Lisez le bon réflexe et la conséquence de votre décision. Pourquoi ? donne l’explication.",
+      "Touchez Continuer pour découvrir la suite de votre scénario.",
+    ]],
+    missionResult: ["Relire le bilan de mission", [
+      "Ouvrez Vos décisions et leurs conséquences pour revoir le chemin suivi.",
+      "Touchez Rejouer la mission pour explorer une autre suite.",
+    ]],
     round: ["Faire la ronde de surveillance", [
       "Examinez les quatre repères du plan. Vous pouvez passer en liste sans perdre vos choix.",
       "Cochez les éléments utiles, puis touchez Vérifier mes observations. Après le retour, indiquez dans quel ordre vous feriez les vérifications.",
@@ -100,6 +112,18 @@
     quick: ["Jouer la Relève express", [
       "Jouez trois situations courtes. Pour chacune, choisissez une réponse, validez, puis lisez la correction.",
       "La Relève express est un entraînement. Elle ne modifie pas le score du premier passage. Vous pouvez la reprendre depuis l’accueil.",
+    ]],
+    roundOrder: ["Choisir l’ordre des vérifications", [
+      "Relisez le retour sur vos observations. Il précise quels éléments étaient utiles.",
+      "Choisissez l’ordre de vérification qui correspond au dossier, puis touchez Valider.",
+    ]],
+    roundResult: ["Lire le bilan de la ronde", [
+      "Lisez l’explication de l’ordre des vérifications.",
+      "Touchez Retour aux missions pour refaire la ronde ou ouvrir une autre activité.",
+    ]],
+    reviewFeedback: ["Terminer votre révision", [
+      "Lisez le retour sur votre réponse.",
+      "Touchez Terminer la révision pour enregistrer son résultat et retrouver la date de la prochaine situation.",
     ]],
     spaced: ["Retravailler un réflexe", [
       "Lisez la nouvelle situation, choisissez une réponse, puis touchez Valider.",
